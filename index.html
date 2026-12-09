@@ -68,7 +68,13 @@
   .ex{background:var(--card);border-radius:var(--rad);padding:13px;margin-bottom:11px;border:1px solid transparent;transition:border-color .15s}
   .ex.filled{border-color:#28333f}
   .extop{display:flex;gap:11px;align-items:center}
-  .thumb{width:50px;height:50px;border-radius:12px;background:var(--card2);flex:0 0 auto;overflow:hidden;display:grid;place-items:center;position:relative}
+  .thumb{width:56px;height:56px;border-radius:12px;background:var(--card2);flex:0 0 auto;overflow:hidden;display:grid;place-items:center;position:relative}
+  .ill{width:100%;height:100%;display:block;padding:3px}
+  .ill .b{fill:none;stroke:var(--acc);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+  .ill .k{opacity:.42}
+  .ill .q{fill:none;stroke:#5d6676;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .ill .h{fill:var(--acc)}
+  .ill .w{fill:#aab3c2}
   .thumb img{width:100%;height:100%;object-fit:cover;display:block}
   .thumb .ph{font-size:17px;opacity:.5}
   .thumb .num{position:absolute;bottom:-1px;right:-1px;background:var(--bg);border-radius:7px 0 12px 0;font-size:10px;font-weight:700;color:var(--dim);padding:1px 4px 1px 5px}
@@ -204,6 +210,111 @@ const TPL = {days:[
    {name:"Extensió de quàdriceps", target:"3 × 12–15"},
    {name:"Elevació de bessons", target:"4 × 12–15"}]}
 ]};
+
+/*ILL-START*/
+/* ---------- il·lustracions dels exercicis (SVG dibuixat a mà, sense fitxers externs) ----------
+   Vista lateral mirant a la dreta (o frontal quan s'entén millor). Terra a y≈58.
+   b = cos (verd) · k = extremitat del darrere · q = aparell · h = cap · w = pes */
+const ILL=(()=>{
+  const P=a=>a.map(p=>p.join(",")).join(" ");
+  const b=(...p)=>'<polyline class="b" points="'+P(p)+'"/>';
+  const k=(...p)=>'<polyline class="b k" points="'+P(p)+'"/>';
+  const q=(...p)=>'<polyline class="q" points="'+P(p)+'"/>';
+  const h=(x,y)=>'<circle class="h" cx="'+x+'" cy="'+y+'" r="5"/>';
+  const w=(x,y,r)=>'<circle class="w" cx="'+x+'" cy="'+y+'" r="'+(r||3.5)+'"/>';
+  return {
+    incline: q([16,25],[34,46],[47,46])+q([34,46],[34,57])+q([22,33],[22,57])+
+      k([21,28],[27,19],[29,9])+k([36,43],[45,44],[44,57])+
+      b([36,43],[21,28])+b([36,43],[48,41],[50,56])+b([21,28],[24,18],[25,8])+h(16,22)+w(26,6),
+    bench: q([8,46],[40,46])+q([12,46],[12,57])+q([36,46],[36,57])+
+      k([36,41],[45,42],[44,57])+
+      b([17,41],[36,41])+b([36,41],[46,40],[48,57])+b([17,41],[18,30],[18,21])+h(11,40)+w(18,17,5),
+    dips: q([8,33],[56,33])+q([14,33],[14,58])+q([50,33],[50,58])+
+      k([30,18],[24,25],[29,33])+k([28,38],[30,48],[22,53])+
+      b([30,18],[28,38])+b([28,38],[33,48],[25,55])+b([30,18],[22,24],[31,33])+h(31,10),
+    lateral: b([32,17],[32,36])+b([32,17],[42,18],[52,17])+b([32,17],[22,18],[12,17])+
+      b([32,36],[36,47],[37,58])+b([32,36],[28,47],[27,58])+h(32,9)+w(54,17,3.2)+w(10,17,3.2),
+    pushdown: q([54,3],[54,58])+'<circle class="q" cx="50" cy="6" r="2.5"/>'+q([48,7],[42,34])+q([38,35],[45,35])+
+      k([30,18],[30,29],[38,35])+k([30,36],[30,47],[29,58])+
+      b([31,18],[30,36])+b([30,36],[33,47],[33,58])+b([31,18],[32,28],[41,35])+h(31,10),
+    pullup: q([6,6],[58,6])+
+      b([32,20],[20,20],[18,6])+b([32,20],[44,20],[46,6])+
+      b([32,20],[32,39])+b([32,39],[35,49],[35,59])+b([32,39],[29,49],[29,59])+h(32,13),
+    pulldown: q([32,1],[32,10])+q([10,13],[16,10],[48,10],[54,13])+q([20,44],[44,44])+q([32,44],[32,57])+
+      b([32,24],[20,22],[16,10])+b([32,24],[44,22],[48,10])+
+      b([32,24],[32,42])+b([32,42],[24,46],[22,58])+b([32,42],[40,46],[42,58])+h(32,16),
+    row1: q([14,41],[56,41])+q([18,41],[18,57])+q([52,41],[52,57])+
+      k([44,26],[46,33],[47,40])+k([24,28],[30,40],[18,40])+
+      b([24,28],[20,43],[14,58])+b([24,28],[44,26])+b([44,26],[35,19],[38,33])+h(51,23)+w(38,35,4),
+    row: k([40,22],[39,32],[39,41])+k([22,30],[24,44],[20,58])+
+      b([40,22],[22,30])+b([22,30],[28,44],[24,58])+b([40,22],[41,32],[41,41])+h(46,17)+w(41,44,5),
+    facepull: q([58,4],[58,58])+q([57,17],[44,17])+
+      k([28,18],[35,19],[42,18])+k([28,37],[26,47],[24,58])+
+      b([28,18],[28,37])+b([28,37],[30,47],[32,58])+b([28,18],[36,18],[44,17])+h(28,10),
+    pallof: q([6,4],[6,58])+q([8,27],[30,27])+
+      b([32,17],[32,36])+b([32,17],[27,23],[31,27])+b([32,17],[37,23],[33,27])+
+      b([32,36],[37,47],[39,58])+b([32,36],[27,47],[25,58])+h(32,9),
+    curl: k([30,17],[30,29],[38,22])+k([30,36],[29,47],[28,58])+
+      b([30,17],[30,36])+b([30,36],[31,47],[31,58])+b([30,17],[31,29],[39,22])+h(30,9)+w(40,21,5),
+    pecdeck: '<rect class="w" x="11" y="8" width="5" height="18" rx="2"/><rect class="w" x="48" y="8" width="5" height="18" rx="2"/>'+
+      q([22,42],[42,42])+q([32,42],[32,57])+
+      b([32,22],[19,22],[18,11])+b([32,22],[45,22],[46,11])+
+      b([32,22],[32,40])+b([32,40],[26,46],[24,58])+b([32,40],[38,46],[40,58])+h(32,14),
+    split: q([2,42],[18,42])+q([6,42],[6,57])+q([15,42],[15,57])+
+      k([32,38],[24,52],[14,41])+k([33,20],[32,29],[32,38])+
+      b([33,20],[32,38])+b([32,38],[44,44],[44,58])+b([33,20],[34,29],[34,38])+h(34,12)+w(34,40),
+    squat: k([22,40],[36,46],[30,58])+
+      b([22,40],[32,20])+b([22,40],[39,44],[33,58])+b([32,20],[25,27],[28,18])+h(37,13)+w(30,19,5.5),
+    legpress: q([6,30],[22,50],[36,50])+q([28,50],[28,57])+q([48,44],[62,30])+q([43,25],[55,37])+
+      k([26,47],[37,33],[51,33])+
+      b([12,32],[26,47])+b([26,47],[34,30],[48,30])+b([12,32],[18,42],[24,48])+h(8,27),
+    hipthrust: q([2,42],[18,42])+q([5,42],[5,57])+q([15,42],[15,57])+
+      k([33,33],[44,40],[44,57])+
+      b([16,39],[33,33])+b([33,33],[46,39],[47,57])+b([16,39],[24,36],[31,30])+h(10,36)+w(33,28,5),
+    legcurl: q([6,42],[44,42])+q([10,42],[10,57])+q([40,42],[40,57])+
+      b([15,38],[34,38])+b([34,38],[46,38],[44,25])+b([15,38],[10,44],[6,46])+h(9,35)+w(47,23),
+    legext: q([18,44],[38,44])+q([16,44],[13,20])+q([28,44],[28,57])+
+      b([20,41],[18,22])+b([20,41],[36,41],[50,33])+b([18,22],[21,32],[27,40])+h(17,14)+w(51,37),
+    calf: q([26,58],[44,58])+q([14,40],[14,25])+q([10,30],[14,25],[18,30])+
+      k([30,35],[29,46],[30,53],[36,57])+
+      b([30,16],[30,35])+b([30,35],[30,46],[31,53],[37,57])+b([30,16],[31,26],[32,35])+h(30,8),
+    generic: q([18,32],[46,32])+
+      '<rect class="w" x="10" y="22" width="7" height="20" rx="2"/><rect class="w" x="47" y="22" width="7" height="20" rx="2"/>'+
+      '<rect class="w" x="5" y="26" width="4" height="12" rx="1.5"/><rect class="w" x="55" y="26" width="4" height="12" rx="1.5"/>'
+  };
+})();
+/* l'ordre importa: les regles més específiques primer */
+const ILL_RULES=[
+  [/jalo|pulldown|lat pull/,"pulldown"],
+  [/domin|pull.?up|chin/,"pullup"],
+  [/face ?pull|reverse pec/,"facepull"],
+  [/pec ?deck|apertur|contractor|\bfly/,"pecdeck"],
+  [/pallof/,"pallof"],
+  [/inclin/,"incline"],
+  [/banca|bench/,"bench"],
+  [/\bfons\b|dips|fondos/,"dips"],
+  [/(\brem\b.*(unilateral|mancuern))|gironda/,"row1"],
+  [/\brem\b|\bremo\b|row/,"row"],
+  [/\blateral/,"lateral"],
+  [/tricep|pushdown/,"pushdown"],
+  [/femoral|isquio|leg curl/,"legcurl"],
+  [/curl/,"curl"],
+  [/bulgar|gambad|lunge|zancad/,"split"],
+  [/sentadill|squat/,"squat"],
+  [/premsa|prensa|leg press/,"legpress"],
+  [/hip thrust|pont de glut|glute bridge/,"hipthrust"],
+  [/quadriceps|leg ext/,"legext"],
+  [/bessons|gemel|calf/,"calf"]
+];
+function illKey(name){
+  const n=String(name||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  for(const [re,key] of ILL_RULES)if(re.test(n))return key;
+  return "generic";
+}
+function illSvg(name){
+  return '<svg class="ill" viewBox="0 0 64 64" aria-hidden="true">'+ILL[illKey(name)]+'</svg>';
+}
+/*ILL-END*/
 
 const FEEL={g:"Còmode",y:"Mig",r:"Dur"};
 const FCOL={g:"#2fbf6b",y:"#e8b43a",r:"#e2564d"};
@@ -383,7 +494,7 @@ function card(x,ei){
   const th=document.createElement("div");
   th.className="thumb";
   if(x.img){const im=document.createElement("img");im.src=x.img;im.alt="";th.appendChild(im);}
-  else{const p=document.createElement("span");p.className="ph";p.textContent="🏋";th.appendChild(p);}
+  else th.innerHTML=illSvg(x.name);
   const nm=document.createElement("span");nm.className="num";nm.textContent=ei+1;th.appendChild(nm);
   th.onclick=()=>openEx(ei);
   const nmw=document.createElement("div");
@@ -508,7 +619,7 @@ function openEx(ei){
   sh.querySelector("#et").value=x.target||"";
   const ib=sh.querySelector("#ib");
   if(x.img){const im=document.createElement("img");im.src=x.img;ib.appendChild(im);}
-  else ib.innerHTML='<span style="opacity:.4;font-size:22px">🏋</span>';
+  else ib.innerHTML=illSvg(x.name);
 
   const fi=document.createElement("input");
   fi.type="file";fi.accept="image/*";fi.style.display="none";
