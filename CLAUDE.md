@@ -77,6 +77,9 @@ ejercicio y migrar `weeks` — no parchear por encima.
   repo público para no exponer el correo). Para cambiarlas: `firebase deploy --only
   firestore:rules` falla con 400 en este proyecto; se publicaron llamando a la API
   firebaserules (POST rulesets + POST releases `cloud.firestore`).
+- Primer arranque en un dispositivo sin sesión: pantalla de inicio de sesión
+  (`maybeLogin`/`showLogin`) ANTES de la frase del día; solo una vez por dispositivo
+  (`localStorage` `ent_login`). Orden: login → frase → guía.
 - La config de Firebase (apiKey, projectId) es pública por diseño; la seguridad está
   en las reglas.
 

@@ -1,4 +1,4 @@
-const C = "entrenament-v12";
+const C = "entrenament-v13";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./fonts/barlow-condensed-600-latin.woff2", "./fonts/barlow-condensed-700-latin.woff2", "./fonts/barlow-400-latin.woff2", "./fonts/barlow-600-latin.woff2"];
 
 self.addEventListener("install", e => {

@@ -260,6 +260,20 @@
   .syncbox span{display:block;font-size:14px;color:var(--mute);margin-top:3px}
   .syncbox .daysrow{margin:10px 0 0}
   .field input+input{margin-top:8px}
+  /* ---------- inici de sessió (primer cop) ---------- */
+  .login{position:fixed;inset:0;z-index:320;background:var(--asphalt);overflow-y:auto;transition:opacity .3s var(--ease)}
+  .login.out{opacity:0}
+  .lg-top{background:var(--race);border-bottom:2px solid var(--ink);padding:calc(env(safe-area-inset-top) + 28px) 24px 24px}
+  .lg-top>div,.lg-body{max-width:560px;margin:0 auto}
+  .lg-top img{width:84px;height:84px;border-radius:18px;display:block;margin-bottom:16px;background:#fff;box-shadow:0 1px 0 rgba(17,18,20,.35)}
+  .lg-top h1{margin:0;font:700 clamp(40px,12vw,58px)/.95 var(--num);text-transform:uppercase}
+  .lg-top p{margin:10px 0 0;font:600 16px/1.4 var(--txt);color:rgba(17,18,20,.82)}
+  .lg-body{padding:24px 24px calc(env(safe-area-inset-bottom) + 24px)}
+  .lg-body .btn{height:60px;font-size:24px}
+  .lg-skip{display:block;width:100%;height:48px;margin-top:6px;font:600 16px var(--txt);color:var(--mute);border-radius:6px}
+  .lg-skip:active{background:rgba(17,18,20,.06)}
+  .lg-msg{min-height:22px;margin:10px 0 0;font-size:15px;color:var(--down);line-height:1.35}
+  .lg-msg.info{color:var(--mute)}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1205,7 +1219,7 @@ const QUOTES=[
 const GO=["Comencem!","Som-hi!","Endavant!","A per totes!"];
 function dayNum(d){return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);}
 function maybeMotiv(){
-  if(document.querySelector(".motiv")||gEl)return;
+  if(document.querySelector(".motiv")||document.querySelector(".login")||gEl)return;
   const today=keyOf(new Date());
   let seen=null;try{seen=localStorage.getItem("ent_motiv");}catch(e){}
   if(seen===today)return false;
@@ -1243,7 +1257,7 @@ const GUIDE=[
   {sel:"article.ex .tear",t:"El teu progrés",d:"Aquí veus l'última vegada i si has pujat (en blau) o baixat (en vermell). «Històric» obre la gràfica de l'exercici."},
   {sel:"article.ex .exedit",t:"Els exercicis",d:"Amb el llapis canvies el nom, l'objectiu o hi poses una foto teva."},
   {sel:'.tab[aria-label="Calendari i progrés"]',t:"Calendari",d:"El mes sencer amb els dies que has entrenat. Toca un dia per veure què vas fer. La caseta et torna aquí."},
-  {sel:'.tab[aria-label="Rutina i còpia de seguretat"]',t:"Ajustos",d:"Edita els dies de la rutina i fes una còpia de seguretat de tant en tant: les dades només es guarden en aquest dispositiu."},
+  {sel:'.tab[aria-label="Rutina i còpia de seguretat"]',t:"Ajustos",d:"Edita els dies de la rutina, mira la sincronització entre dispositius i fes una còpia de seguretat de tant en tant."},
   {sel:".qbtn",t:"Frase del dia",d:"Cada dia, en obrir l'app, surt una frase per motivar-te. Amb aquest botó la tornes a veure."},
   {sel:".hbtn",t:"Ajuda",d:"Si mai vols tornar a veure aquesta guia, toca l'interrogant. Som-hi!"}
 ];
@@ -1480,6 +1494,43 @@ function paintSync(){
   };
 }
 addEventListener("online",()=>syncNow());
+
+/* primer cop al dispositiu sense sessió: demana entrar (només un cop) */
+function maybeLogin(){
+  if(sync.rt)return false;
+  let s=null;try{s=localStorage.getItem("ent_login");}catch(e){}
+  if(s)return false;
+  showLogin();return true;
+}
+function afterLogin(){if(!maybeMotiv())maybeGuide();}
+function showLogin(){
+  const el=document.createElement("div");el.className="login";
+  el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","lgt");
+  el.innerHTML='<div class="lg-top"><div><img src="./icon-192.png" alt=""><h1 id="lgt">Hola!</h1>'+
+    '<p>Entra amb el teu compte: els entrenaments i les fotos es guarden i els tindràs a tots els teus dispositius.</p></div></div>'+
+    '<div class="lg-body"><form id="lgf" novalidate>'+
+    '<div class="field"><label for="lge">Correu</label><input type="email" id="lge" autocomplete="username" inputmode="email" placeholder="correu@exemple.com"></div>'+
+    '<div class="field"><label for="lgp">Contrasenya</label><input type="password" id="lgp" autocomplete="current-password"></div>'+
+    '<button class="btn" id="lgb" type="submit">Entra</button><p class="lg-msg" id="lgm" role="status"></p></form>'+
+    '<button class="lg-skip" id="lgs" type="button">Ara no</button></div>';
+  document.body.appendChild(el);
+  if(sync.email)el.querySelector("#lge").value=sync.email;
+  const msg=el.querySelector("#lgm"),btn=el.querySelector("#lgb");
+  const close=()=>{try{localStorage.setItem("ent_login",keyOf(new Date()));}catch(e){}el.classList.add("out");setTimeout(()=>{el.remove();afterLogin();},300);};
+  el.querySelector("#lgf").onsubmit=async e=>{
+    e.preventDefault();
+    const em=el.querySelector("#lge").value.trim(),pw=el.querySelector("#lgp").value;
+    if(!em||!pw){msg.className="lg-msg";msg.textContent="Escriu el correu i la contrasenya.";return;}
+    msg.className="lg-msg info";msg.textContent="Entrant…";btn.disabled=true;
+    try{
+      await fbLogin(em,pw);
+      msg.textContent="Sincronitzant les teves dades…";
+      await syncNow({first:true});
+      close();toast(sync.err?fbErr(sync.err):"Sessió iniciada");
+    }catch(err){msg.className="lg-msg";msg.textContent=fbErr(err.message);btn.disabled=false;}
+  };
+  el.querySelector("#lgs").onclick=()=>{close();toast("Pots entrar quan vulguis des d'Ajustos");};
+}
 addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&ready)syncNow();});
 addEventListener("focusout",()=>{setTimeout(()=>{if(pendingRender&&!document.getElementById("sheet").classList.contains("on")&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||"")){pendingRender=false;render();}},50);});
 
@@ -1500,7 +1551,8 @@ nw.onclick=()=>{if(view==="cal"){calM++;if(calM>11){calM=0;calY++;}calSel=null;r
     save(true);
   }
   await syncLoad();
-  ready=true;render();if(!maybeMotiv())maybeGuide();
+  ready=true;render();
+  if(!maybeLogin())afterLogin();
   syncNow();
 })();
 
