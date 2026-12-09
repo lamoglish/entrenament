@@ -1,0 +1,114 @@
+# App de entrenamiento — contexto del proyecto
+
+PWA personal de seguimiento de entrenamiento de gimnasio. Marta la usa en el
+móvil, instalada en la pantalla de inicio. Desplegada en GitHub Pages.
+
+## Qué es y qué NO es
+
+- Un solo fichero `index.html` con HTML + CSS + JS en crudo. **Sin frameworks,
+  sin build, sin dependencias, sin npm.** Se abre con doble clic y funciona.
+- No hay backend. No hay cuentas. No hay sincronización entre dispositivos.
+- Si en algún momento hace falta sincronizar, la opción prevista es Firestore
+  encima de lo que ya hay. Ojo: Cloud Storage de Firebase exige plan Blaze
+  (tarjeta), así que las imágenes seguirían en local.
+
+## Estructura de ficheros
+
+```
+index.html                 toda la app
+sw.js                      service worker (caché offline)
+manifest.webmanifest       nombre, iconos, standalone
+icon-192.png
+icon-512.png
+icon-512-maskable.png      con margen extra para el recorte redondo de Android
+```
+
+Rutas siempre relativas (`./`), porque Pages sirve desde un subdirectorio.
+
+## Modelo de datos
+
+Todo el estado es **un único objeto** guardado en IndexedDB: base `gym`,
+store `kv`, clave `state`.
+
+```js
+{
+  config: {
+    days: [                        // el orden del array = Dia 1, Dia 2...
+      { name: "Dilluns · Push",
+        note: "Pit, espatlla lateral i tríceps · RIR 1–2",
+        ex: [ { name, target, img } ] }   // img = data URL o ausente
+    ]
+  },
+  weeks: {
+    "2026-12-01": {                // clave = LUNES de esa semana (keyOf/monday)
+      "0": {                       // índice de día dentro de config.days
+        "_d": "2026-12-03",         // fecha real de la sesión (opcional)
+        "0": { s, r, w, f, n }      // índice de ejercicio
+      }
+    }
+  }
+}
+```
+
+- `s` series, `r` reps, `w` peso — **strings**, no números (admiten "32.5" y
+  campo vacío). La coma se normaliza a punto al escribir.
+- `f` sensación: `"g"` cómodo / `"y"` medio / `"r"` duro. Ausente = sin marcar.
+- `n` nota de esa semana para ese ejercicio.
+- `_d` convive con los índices numéricos dentro del objeto del día. Cualquier
+  recorrido de ejercicios debe iterar sobre `config.days[di].ex`, nunca sobre
+  `Object.keys()` del día, o se colará `_d`.
+
+Borrar un ejercicio de `config` **no** borra los registros históricos: los
+índices se desplazan. Es un compromiso asumido, no un bug a arreglar a lo
+tonto. Si algún día molesta, la solución es dar un `id` estable a cada
+ejercicio y migrar `weeks` — no parchear por encima.
+
+## Imágenes
+
+Se redimensionan a 720 px y se guardan como data URL JPEG (`shrink()`) dentro
+del propio `config`. Así la exportación a JSON lo lleva todo y no hay que
+gestionar blobs ni URLs. Si las fotos crecen mucho, bajar calidad antes que
+cambiar de mecanismo.
+
+## Copia de seguridad
+
+⚙ → Exporta / Importa un `.json` con `{v:1, exported, data:state}`. Es la única
+red de seguridad que hay: sin backend, si se pierde el móvil se pierde todo.
+Mantener este botón funcionando es prioritario sobre cualquier otra feature.
+
+## Al desplegar
+
+Subir la versión de la constante `C` en `sw.js` (`entrenament-v1` →
+`entrenament-v2`) **en cada cambio de código**. Si no, los móviles siguen
+sirviendo la versión vieja desde caché y parecerá que el cambio no se ha
+aplicado.
+
+```bash
+git add . && git commit -m "..." && git push
+```
+
+Pages se actualiza solo en un minuto.
+
+## Convenciones
+
+- Interfaz **en catalán**. Nada de inglés en lo que ve el usuario.
+- Tema oscuro, acento verde `#8ef0b0`. Verde/amarillo/rojo de las sensaciones:
+  `#2fbf6b` / `#e8b43a` / `#e2564d`.
+- Móvil primero: targets grandes, `max-width:560px`, `inputmode="decimal"`.
+- Los inputs **no** re-renderizan la pantalla al escribir (se perdería el
+  foco): actualizan el estado y refrescan solo su propia clase.
+- Guardado con debounce de 600 ms y un flag de escritura en curso; nunca
+  escribir en cada pulsación.
+
+## Rutina de origen
+
+5 días: Dilluns Push (4 ej.) · Dimarts Pull (5) · Dimecres Mobilitat (4) ·
+Dijous Torso (5) · Divendres Cames (6). Está cargada como plantilla inicial
+(`TPL`) y es editable desde la app — `TPL` solo se aplica la primera vez, con
+la base de datos vacía.
+
+## Ideas pendientes
+
+- Gráfica de evolución de peso por ejercicio
+- Marcar un día como "descanso" sin tener que borrarlo
+- Duplicar un día entero para crear variantes
