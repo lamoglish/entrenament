@@ -129,6 +129,9 @@ la base de datos vacía.
 - ~~Frase motivacional diaria~~ (hecha: `QUOTES`, `maybeMotiv()`; se muestra
   una vez al día, recordado en `localStorage` clave `ent_motiv`, no en `state`).
   Solo frases con atribución conocida; refranes sin autor.
+- ~~Guía de ayuda~~ (hecha: `GUIDE`, `openGuide()`; sale la primera vez en
+  cada dispositivo, clave `localStorage` `ent_guia`; botón ? la reabre. Si se
+  cambia la interfaz, revisar que los selectores de `GUIDE` sigan existiendo).
 - Desde dic. 2026: el primer registro de un día en la semana ACTUAL fija
   `_d` = hoy automáticamente (para que el calendario sea fiel). Semanas
   pasadas siguen con la fecha por defecto.
