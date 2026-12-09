@@ -1198,9 +1198,9 @@ function maybeMotiv(){
   if(document.querySelector(".motiv")||gEl)return;
   const today=keyOf(new Date());
   let seen=null;try{seen=localStorage.getItem("ent_motiv");}catch(e){}
-  if(seen===today)return;
+  if(seen===today)return false;
   try{localStorage.setItem("ent_motiv",today);}catch(e){}
-  showMotiv();
+  showMotiv();return true;
 }
 function showMotiv(){
   const n=dayNum(new Date()),q=QUOTES[n%QUOTES.length],go=GO[n%GO.length];
@@ -1214,7 +1214,7 @@ function showMotiv(){
   if(q.a){const a=document.createElement("p");a.className="mv-a";a.textContent="— "+q.a;mid.appendChild(a);}
   const pf=document.createElement("div");pf.className="mv-perf";pf.setAttribute("aria-hidden","true");
   const bt=document.createElement("button");bt.className="mv-go";bt.textContent=go;
-  const close=()=>{el.classList.add("out");document.removeEventListener("keydown",esc1);setTimeout(()=>el.remove(),560);};
+  const close=()=>{el.classList.add("out");document.removeEventListener("keydown",esc1);setTimeout(()=>{el.remove();maybeGuide();},560);};
   const esc1=e=>{if(e.key==="Escape")close();};
   bt.onclick=close;document.addEventListener("keydown",esc1);
   inn.append(dt,mid,pf,bt);el.appendChild(inn);document.body.appendChild(el);
@@ -1224,7 +1224,7 @@ addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"
 
 /* ---------- guia d'ajuda (primer cop a cada dispositiu, i amb el botó "?") ---------- */
 const GUIDE=[
-  {t:"Hola!",d:"T'ensenyo com funciona l'app en mig minut. Pots saltar-ho quan vulguis i tornar-ho a veure amb el botó d'ajuda."},
+  {t:"Hola!",d:"Ara que ja has començat, t'ensenyo com funciona l'app en mig minut. Pots saltar-ho quan vulguis i tornar-ho a veure amb el botó d'ajuda."},
   {sel:".tabs",t:"Els teus dies",d:"Cada número és un dia de la rutina. Toca'l per canviar de dia. Quan has apuntat tots els exercicis, queda marcat."},
   {sel:".wkrow",t:"Setmanes",d:"Amb les fletxes vas a la setmana anterior o a la següent per veure o apuntar entrenaments."},
   {sel:".subrow .chip",t:"Fet el",d:"El dia que entrenes: per defecte, avui. Toca'l per canviar la data o per esborrar la sessió si has marcat alguna cosa sense voler."},
@@ -1238,9 +1238,11 @@ const GUIDE=[
   {sel:".hbtn",t:"Ajuda",d:"Si mai vols tornar a veure aquesta guia, toca l'interrogant. Som-hi!"}
 ];
 let gEl=null,gi=0,gFirst=false;
+/* primer cop al dispositiu: la guia surt després de tancar la frase del dia */
 function maybeGuide(){
+  if(gEl||document.querySelector(".motiv"))return;
   let s=null;try{s=localStorage.getItem("ent_guia");}catch(e){}
-  if(s){maybeMotiv();return;}
+  if(s)return;
   try{localStorage.setItem("ent_guia",keyOf(new Date()));}catch(e){}
   openGuide(true);
 }
@@ -1305,7 +1307,6 @@ function closeGuide(){
   if(!gEl)return;
   removeEventListener("resize",guidePlace);removeEventListener("keydown",guideKeys);
   gEl.remove();gEl=null;scrollTo({top:0});
-  if(gFirst)setTimeout(maybeMotiv,250);
 }
 
 /* ---------- arrencada ---------- */
@@ -1324,7 +1325,7 @@ nw.onclick=()=>{if(view==="cal"){calM++;if(calM>11){calM=0;calY++;}calSel=null;r
     state={config:JSON.parse(JSON.stringify(TPL)),weeks:{}};
     save();
   }
-  ready=true;render();maybeGuide();
+  ready=true;render();if(!maybeMotiv())maybeGuide();
 })();
 
 if("serviceWorker" in navigator){
