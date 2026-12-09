@@ -185,6 +185,55 @@
   .toast.on{opacity:1;transform:translate(-50%,0)}
   .spin{width:22px;height:22px;border:3px solid var(--rule);border-top-color:var(--ink);border-radius:50%;animation:sp .7s linear infinite;margin:48px auto}
   @keyframes sp{to{transform:rotate(360deg)}}
+  /* ---------- calendari ---------- */
+  .cal{background:var(--tyvek);border-radius:6px;box-shadow:0 1px 0 var(--rule);padding:12px 10px 10px}
+  .cal-w,.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .cal-w span{text-align:center;font:700 13px var(--num);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:2px 0 6px}
+  .cd{position:relative;aspect-ratio:1;min-height:40px;border-radius:4px;display:grid;place-items:center;font:700 21px var(--num);font-variant-numeric:tabular-nums;color:var(--ink2);transition:background .15s,color .15s}
+  .cd.out{visibility:hidden}
+  .cd:not(.has):not(.sel):active{background:var(--asphalt)}
+  .cd.today{box-shadow:inset 0 0 0 2px var(--ink)}
+  .cd.has{background:var(--ink);color:var(--tyvek)}
+  .cd.has.today{box-shadow:inset 0 0 0 3px var(--race)}
+  .cd.sel{background:var(--race);color:var(--ink);box-shadow:none}
+  .cd .pg{position:absolute;bottom:5px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--up);box-shadow:0 0 0 1.5px var(--tyvek)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;padding:10px 4px 0;font-size:14px;color:var(--mute)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{display:block;width:12px;height:12px;border-radius:3px;background:var(--ink)}
+  .legend i.pg{width:8px;height:8px;border-radius:50%;background:var(--up)}
+  .dd-h{margin:22px 2px 12px;font:700 28px/1 var(--num);text-transform:uppercase}
+  .dd-empty{background:var(--tyvek);border-radius:6px;box-shadow:0 1px 0 var(--rule);padding:18px 16px;color:var(--mute);font-size:15px}
+  .sess{background:var(--tyvek);border-radius:6px;box-shadow:0 1px 0 var(--rule);margin-bottom:14px}
+  .sess-h{display:flex;align-items:center;gap:10px;padding:12px 8px 10px 16px;border-bottom:2px solid var(--ink)}
+  .sess-h div{flex:1;min-width:0}
+  .sess-h b{display:block;font:600 17px/1.2 var(--txt);overflow-wrap:anywhere}
+  .sess-h span{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+  .srow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--rule)}
+  .srow:first-of-type{border-top:0}
+  .srow .st{width:40px;height:40px;border-radius:4px;background:var(--asphalt);flex:0 0 auto;overflow:hidden}
+  .srow .st img{width:100%;height:100%;object-fit:cover;display:block}
+  .srow .sn{flex:1;min-width:0}
+  .srow .sn b{display:block;font:600 15px/1.25 var(--txt);overflow-wrap:anywhere}
+  .srow .sv{display:block;font:700 18px/1.2 var(--num);font-variant-numeric:tabular-nums;color:var(--ink);margin-top:1px}
+  .srow .pd{color:var(--ink2)}
+  .delta.sm{height:26px;font-size:16px;padding:0 7px 0 5px}
+  .delta.sm .ico{width:14px;height:14px}
+  .snote{font-size:14px;color:var(--mute);padding:0 12px 10px 62px;margin-top:-4px}
+
+  /* ---------- frase del dia ---------- */
+  .motiv{position:fixed;inset:0;z-index:300;background:var(--race);color:var(--ink);display:flex;
+    padding:calc(env(safe-area-inset-top) + 24px) 24px calc(env(safe-area-inset-bottom) + 24px);transition:transform .55s var(--ease);overflow-y:auto}
+  .motiv.out{transform:translateY(-104%)}
+  .mv-in{max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column;min-height:100%}
+  .mv-date{font:700 22px/1.1 var(--num);text-transform:uppercase;letter-spacing:.04em;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+  .mv-mid{margin:auto 0;padding:32px 0}
+  .mv-q{margin:0;font:700 clamp(44px,13vw,76px)/.96 var(--num);text-transform:uppercase;text-wrap:balance;overflow-wrap:anywhere;animation:rise .7s var(--ease) both}
+  .mv-a{margin-top:18px;font:600 19px var(--txt);animation:rise .7s .08s var(--ease) both}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}}
+  .mv-perf{height:6px;background:radial-gradient(circle,rgba(17,18,20,.55) 1.7px,transparent 2px) 0 0/9px 6px repeat-x}
+  .mv-go{width:100%;height:70px;margin-top:16px;border-radius:6px;background:var(--ink);color:var(--race);font:700 34px var(--num);letter-spacing:.05em;text-transform:uppercase;transition:transform .12s var(--ease)}
+  .mv-go:active{transform:scale(.985)}
+  .mv-go:focus-visible{outline-color:var(--tyvek)}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -358,7 +407,8 @@ const ICO={
   cal:'<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M9 3v5M15 3v5"/>',
   copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
   dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
-  ul:'<path d="M12 20V9M7 14l5-5 5 5M5 4h14"/>'
+  ul:'<path d="M12 20V9M7 14l5-5 5 5M5 4h14"/>',
+  house:'<path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/>'
 };
 function ico(n){return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+ICO[n]+'</svg>';}
 
@@ -369,6 +419,11 @@ const MESOS=["gen","febr","març","abr","maig","juny","jul","ag","set","oct","no
 /* ---------- estat ---------- */
 let state={config:null,weeks:{}};
 let dayIdx=0, wkOff=0, store=null, ready=false;
+let view="day", calY=0, calM=0, calSel=null;
+const MESOS_L=["gener","febrer","març","abril","maig","juny","juliol","agost","setembre","octubre","novembre","desembre"];
+const DIES_L=["dilluns","dimarts","dimecres","dijous","divendres","dissabte","diumenge"];
+function deMes(m){const n=MESOS_L[m];return /^[aeiou]/.test(n)?"d'"+n:"de "+n;}
+function longDate(iso){const d=new Date(iso+"T12:00:00");const s=DIES_L[(d.getDay()+6)%7]+" "+d.getDate()+" "+deMes(d.getMonth());return s.charAt(0).toUpperCase()+s.slice(1);}
 
 function monday(d){const x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x;}
 function keyOf(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
@@ -446,6 +501,10 @@ function cell(off,di,ei,make){
   if(make){
     state.weeks[k]=state.weeks[k]||{};
     state.weeks[k][di]=state.weeks[k][di]||{};
+    /* primer registre de la setmana actual: la sessió queda datada avui */
+    if(off===0&&!state.weeks[k][di]._d&&!Object.keys(state.weeks[k][di]).some(x=>/^d+$/.test(x)&&has(state.weeks[k][di][x]))){
+      state.weeks[k][di]._d=keyOf(new Date());paintDateChip();
+    }
     state.weeks[k][di][ei]=state.weeks[k][di][ei]||{};
     return state.weeks[k][di][ei];
   }
@@ -496,8 +555,17 @@ function delta(e,p){
   return null;
 }
 
+function paintDateChip(){
+  const dc=document.querySelector(".subrow .chip");if(!dc||view!=="day")return;
+  dc.className="chip"+(isCustomDate(wkOff,dayIdx)?" alt":"");
+  dc.innerHTML=ico("cal")+'<span class="cl">Fet el</span>';
+  dc.append(document.createTextNode(dateLabel(sessDate(wkOff,dayIdx))));
+}
+
 /* ---------- render ---------- */
 function render(){
+  if(view==="cal"){renderCal();return;}
+  pw.setAttribute("aria-label","Setmana anterior");nw.setAttribute("aria-label","Setmana següent");
   const hoy=wkOff===0;
   document.getElementById("wkt").textContent=wkLabel(wkOff);
   const s=document.getElementById("wks");
@@ -522,6 +590,10 @@ function render(){
     b.onclick=()=>{dayIdx=i;render();scrollTo({top:0});};
     tabs.appendChild(b);
   });
+  const cb=document.createElement("button");
+  cb.className="tab cfg";cb.innerHTML=ico("cal");cb.setAttribute("aria-label","Calendari i progrés");
+  cb.onclick=openCal;
+  tabs.appendChild(cb);
   const cfg=document.createElement("button");
   cfg.className="tab cfg";cfg.innerHTML=ico("sliders");cfg.setAttribute("aria-label","Rutina i còpia de seguretat");
   cfg.onclick=openDays;
@@ -932,11 +1004,189 @@ function copyPrev(){
   toast(n?n+" exercici"+(n===1?"":"s")+" copiat"+(n===1?"":"s"):"Ja tens dades aquesta setmana");
 }
 
+/* ---------- calendari d'historial ---------- */
+function sessionsByDate(){
+  const map={};
+  Object.keys(state.weeks).forEach(k=>{
+    const w=state.weeks[k];if(!w)return;
+    Object.keys(w).filter(x=>/^\d+$/.test(x)).forEach(dk=>{
+      const di=+dk,dob=w[dk];if(!dob)return;
+      const eis=Object.keys(dob).filter(x=>/^\d+$/.test(x)&&has(dob[x])).map(Number).sort((a,b)=>a-b);
+      if(!eis.length)return;
+      let date=dob._d;
+      if(!date){const m=new Date(k+"T12:00:00");m.setDate(m.getDate()+Math.min(di,6));date=keyOf(m);}
+      const up=eis.some(ei=>{const pv=hist(di,ei,k)[0];return (delta(dob[ei],pv&&pv.e)||{}).dir==="up";});
+      (map[date]=map[date]||[]).push({k,di,eis,dob,up});
+    });
+  });
+  return map;
+}
+function offOf(k){return Math.round((new Date(k+"T12:00:00")-monday(new Date()))/(7*864e5));}
+function openCal(){
+  const n=new Date();view="cal";calY=n.getFullYear();calM=n.getMonth();calSel=keyOf(n);
+  renderCal();scrollTo({top:0});
+}
+function goHome(){view="day";render();scrollTo({top:0});}
+function renderCal(){
+  const map=sessionsByDate();
+  const today=keyOf(new Date());
+  const pre=calY+"-"+String(calM+1).padStart(2,"0")+"-";
+  const nMonth=Object.keys(map).filter(k=>k.startsWith(pre)).reduce((a,k)=>a+map[k].length,0);
+  document.getElementById("wkt").textContent=MESOS_L[calM]+" "+calY;
+  const s=document.getElementById("wks");
+  s.textContent=nMonth?nMonth+(nMonth===1?" entrenament":" entrenaments"):"Cap entrenament";
+  s.className=pre===today.slice(0,8)?"today":"";
+  pw.setAttribute("aria-label","Mes anterior");nw.setAttribute("aria-label","Mes següent");
+
+  const dh=document.getElementById("day");dh.innerHTML="";
+  const h1=document.createElement("h1");h1.textContent="Calendari";
+  const np=document.createElement("p");np.textContent="Toca un dia per veure què vas fer.";
+  dh.append(h1,np);
+
+  const tabs=document.getElementById("tabs");tabs.innerHTML="";
+  state.config.days.forEach((dd,i)=>{
+    const b=document.createElement("button");
+    b.className="tab n";b.innerHTML="<span>"+(i+1)+"</span>";
+    b.setAttribute("aria-label","Dia "+(i+1)+": "+dd.name);
+    b.onclick=()=>{view="day";dayIdx=i;render();scrollTo({top:0});};
+    tabs.appendChild(b);
+  });
+  const hb=document.createElement("button");
+  hb.className="tab cfg home";hb.innerHTML=ico("house");hb.setAttribute("aria-label","Inici");hb.title="Inici";
+  hb.onclick=goHome;tabs.appendChild(hb);
+  const cfg=document.createElement("button");
+  cfg.className="tab cfg";cfg.innerHTML=ico("sliders");cfg.setAttribute("aria-label","Rutina i còpia de seguretat");
+  cfg.onclick=openDays;tabs.appendChild(cfg);
+
+  const m=document.getElementById("main");m.innerHTML="";
+  const cal=document.createElement("section");cal.className="cal";cal.setAttribute("aria-label","Mes");
+  const wh=document.createElement("div");wh.className="cal-w";wh.setAttribute("aria-hidden","true");
+  DIES.forEach(d=>{const sp=document.createElement("span");sp.textContent=d;wh.appendChild(sp);});
+  const g=document.createElement("div");g.className="cal-g";
+  const first=new Date(calY,calM,1,12),off=(first.getDay()+6)%7,nd=new Date(calY,calM+1,0).getDate();
+  for(let i=0;i<off;i++){const o=document.createElement("span");o.className="cd out";g.appendChild(o);}
+  for(let d=1;d<=nd;d++){
+    const key=pre+String(d).padStart(2,"0"),ss=map[key];
+    const b=document.createElement("button");
+    b.className="cd"+(ss?" has":"")+(key===today?" today":"")+(key===calSel?" sel":"");
+    b.textContent=d;
+    b.setAttribute("aria-label",longDate(key)+(ss?", "+ss.length+(ss.length===1?" entrenament":" entrenaments"):", sense entrenament")+(ss&&ss.some(x=>x.up)?", amb pujades":""));
+    if(key===calSel)b.setAttribute("aria-pressed","true");
+    if(ss&&ss.some(x=>x.up)){const p=document.createElement("i");p.className="pg";b.appendChild(p);}
+    b.onclick=()=>{calSel=key;renderCal();const h=document.getElementById("ddh");if(h)h.scrollIntoView({behavior:"smooth",block:"start"});};
+    g.appendChild(b);
+  }
+  const lg=document.createElement("div");lg.className="legend";
+  lg.innerHTML='<span><i></i>Entrenament</span><span><i class="pg"></i>Ha pujat algun exercici</span>';
+  cal.append(wh,g,lg);m.appendChild(cal);
+
+  if(calSel&&calSel.startsWith(pre)){
+    const h=document.createElement("h2");h.className="dd-h";h.id="ddh";h.textContent=longDate(calSel);
+    m.appendChild(h);
+    const ss=map[calSel]||[];
+    if(!ss.length){
+      const e=document.createElement("div");e.className="dd-empty";
+      e.textContent=calSel===today?"Avui encara no has apuntat res.":"Aquest dia no hi ha cap entrenament apuntat.";
+      m.appendChild(e);
+    }
+    ss.forEach(se=>m.appendChild(sessCard(se)));
+  }
+}
+function sessCard(se){
+  const day=state.config.days[se.di],off=offOf(se.k);
+  const el=document.createElement("article");el.className="sess";
+  const hd=document.createElement("div");hd.className="sess-h";
+  const tx=document.createElement("div");
+  const b=document.createElement("b");b.textContent=day?day.name:"Dia "+(se.di+1);
+  const sp=document.createElement("span");sp.textContent="Dia "+(se.di+1)+" · setmana del "+wkLabel(off);
+  tx.append(b,sp);
+  const go=document.createElement("button");go.className="hist";go.innerHTML="Obre"+ico("chevR");
+  go.setAttribute("aria-label","Obre aquesta sessió");
+  go.onclick=()=>{view="day";wkOff=off;dayIdx=day?se.di:0;render();scrollTo({top:0});};
+  hd.append(tx,go);el.appendChild(hd);
+  se.eis.forEach(ei=>{
+    const x=day&&day.ex[ei],e=se.dob[ei];
+    const r=document.createElement("div");r.className="srow";
+    const th=document.createElement("div");th.className="st";
+    if(x&&x.img){const im=document.createElement("img");im.src=x.img;im.alt="";th.appendChild(im);}
+    else th.innerHTML=illSvg(x?x.name:"");
+    const sn=document.createElement("div");sn.className="sn";
+    const nb=document.createElement("b");nb.textContent=x?x.name:"Exercici "+(ei+1);
+    const sv=document.createElement("span");sv.className="sv";sv.textContent=fmt(e);
+    sn.append(nb,sv);r.append(th,sn);
+    const pv=hist(se.di,ei,se.k)[0],dl=delta(e,pv&&pv.e);
+    if(dl){
+      const pill=document.createElement("span");pill.className="delta sm n "+dl.dir;
+      pill.innerHTML=ico(dl.dir==="up"?"up":dl.dir==="down"?"down":"eq");
+      pill.append(document.createTextNode(dl.txt));
+      pill.setAttribute("aria-label",(dl.dir==="up"?"Puja ":dl.dir==="down"?"Baixa ":"")+dl.txt);
+      r.appendChild(pill);
+    }
+    const fd=document.createElement("span");fd.className="pd fd fd-"+(e.f||"0");fd.title=e.f?FEEL[e.f]:"Sense sensació";
+    r.appendChild(fd);
+    el.appendChild(r);
+    if(e.n){const n=document.createElement("div");n.className="snote";n.textContent=e.n;el.appendChild(n);}
+  });
+  return el;
+}
+
+/* ---------- frase del dia (un cop al dia, en obrir l'app) ---------- */
+const QUOTES=[
+  {q:"Don't quit. Suffer now and live the rest of your life as a champion.",a:"Muhammad Ali",l:"en"},
+  {q:"You miss 100% of the shots you don't take.",a:"Wayne Gretzky",l:"en"},
+  {q:"De mica en mica s'omple la pica.",l:"ca"},
+  {q:"I've failed over and over and over again in my life. And that is why I succeed.",a:"Michael Jordan",l:"en"},
+  {q:"Sin prisa, pero sin pausa.",l:"es"},
+  {q:"Champions keep playing until they get it right.",a:"Billie Jean King",l:"en"},
+  {q:"Avui, una mica més que la setmana passada.",l:"ca"},
+  {q:"It's not whether you get knocked down, it's whether you get up.",a:"Vince Lombardi",l:"en"},
+  {q:"Toda desventaja tiene su ventaja.",a:"Johan Cruyff",l:"es"},
+  {q:"No cal ser la millor. Només millor que ahir.",l:"ca"},
+  {q:"No human is limited.",a:"Eliud Kipchoge",l:"en"},
+  {q:"Hoy también cuenta.",l:"es"},
+  {q:"The last three or four reps is what makes the muscle grow.",a:"Arnold Schwarzenegger",l:"en"},
+  {q:"Qui la segueix, la consegueix.",l:"ca"},
+  {q:"Yeah buddy! Light weight, baby!",a:"Ronnie Coleman",l:"en"},
+  {q:"Cada sèrie compta. També la que no ve de gust.",l:"ca"},
+  {q:"Lo difícil se hace. Lo imposible se intenta.",l:"es"},
+  {q:"A champion is someone who gets up when he can't.",a:"Jack Dempsey",l:"en"},
+  {q:"El cos arriba on la ment el deixa anar.",l:"ca"}
+];
+const GO=["Comencem!","Som-hi!","Endavant!","A per totes!"];
+function dayNum(d){return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);}
+function maybeMotiv(){
+  if(document.querySelector(".motiv"))return;
+  const today=keyOf(new Date());
+  let seen=null;try{seen=localStorage.getItem("ent_motiv");}catch(e){}
+  if(seen===today)return;
+  try{localStorage.setItem("ent_motiv",today);}catch(e){}
+  showMotiv();
+}
+function showMotiv(){
+  const n=dayNum(new Date()),q=QUOTES[n%QUOTES.length],go=GO[n%GO.length];
+  const el=document.createElement("div");el.className="motiv";
+  el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","mvq");
+  const inn=document.createElement("div");inn.className="mv-in";
+  const dt=document.createElement("div");dt.className="mv-date n";dt.textContent=longDate(keyOf(new Date()));
+  const mid=document.createElement("div");mid.className="mv-mid";
+  const bq=document.createElement("blockquote");bq.className="mv-q";bq.id="mvq";bq.lang=q.l;bq.textContent=q.q;
+  mid.appendChild(bq);
+  if(q.a){const a=document.createElement("p");a.className="mv-a";a.textContent="— "+q.a;mid.appendChild(a);}
+  const pf=document.createElement("div");pf.className="mv-perf";pf.setAttribute("aria-hidden","true");
+  const bt=document.createElement("button");bt.className="mv-go";bt.textContent=go;
+  const close=()=>{el.classList.add("out");document.removeEventListener("keydown",esc1);setTimeout(()=>el.remove(),560);};
+  const esc1=e=>{if(e.key==="Escape")close();};
+  bt.onclick=close;document.addEventListener("keydown",esc1);
+  inn.append(dt,mid,pf,bt);el.appendChild(inn);document.body.appendChild(el);
+  setTimeout(()=>bt.focus({preventScroll:true,focusVisible:false}),50);
+}
+addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&ready)maybeMotiv();});
+
 /* ---------- arrencada ---------- */
 const pw=document.getElementById("pw"),nw=document.getElementById("nw");
 pw.innerHTML=ico("chevL");nw.innerHTML=ico("chevR");
-pw.onclick=()=>{wkOff--;render();};
-nw.onclick=()=>{wkOff++;render();};
+pw.onclick=()=>{if(view==="cal"){calM--;if(calM<0){calM=11;calY--;}calSel=null;renderCal();}else{wkOff--;render();}};
+nw.onclick=()=>{if(view==="cal"){calM++;if(calM>11){calM=0;calY++;}calSel=null;renderCal();}else{wkOff++;render();}};
 
 (async()=>{
   store=await initStore();
@@ -948,7 +1198,7 @@ nw.onclick=()=>{wkOff++;render();};
     state={config:JSON.parse(JSON.stringify(TPL)),weeks:{}};
     save();
   }
-  ready=true;render();
+  ready=true;render();maybeMotiv();
 })();
 
 if("serviceWorker" in navigator){

@@ -123,5 +123,14 @@ la base de datos vacía.
 ## Ideas pendientes
 
 - ~~Gráfica de evolución de peso por ejercicio~~ (hecha, en "Històric")
+- ~~Calendario de progreso~~ (hecho: segmento de calendario en la barra de
+  días → `renderCal()`; dentro, el segmento pasa a ser una casita `goHome()`).
+  Agrupa sesiones por fecha con `sessionsByDate()` (usa `_d` o lunes + día).
+- ~~Frase motivacional diaria~~ (hecha: `QUOTES`, `maybeMotiv()`; se muestra
+  una vez al día, recordado en `localStorage` clave `ent_motiv`, no en `state`).
+  Solo frases con atribución conocida; refranes sin autor.
+- Desde dic. 2026: el primer registro de un día en la semana ACTUAL fija
+  `_d` = hoy automáticamente (para que el calendario sea fiel). Semanas
+  pasadas siguen con la fecha por defecto.
 - Marcar un día como "descanso" sin tener que borrarlo
 - Duplicar un día entero para crear variantes
