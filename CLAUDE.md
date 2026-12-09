@@ -21,6 +21,9 @@ manifest.webmanifest       nombre, iconos, standalone
 icon-192.png
 icon-512.png
 icon-512-maskable.png      con margen extra para el recorte redondo de Android
+fonts/*.woff2              Barlow / Barlow Condensed (latin), cacheadas por sw.js
+PRODUCT.md, DESIGN.md      contexto de producto y sistema visual (impeccable)
+.impeccable/               brief de superficie, maquetas de decisión, capturas
 ```
 
 Rutas siempre relativas (`./`), porque Pages sirve desde un subdirectorio.
@@ -92,8 +95,18 @@ Pages se actualiza solo en un minuto.
 ## Convenciones
 
 - Interfaz **en catalán**. Nada de inglés en lo que ve el usuario.
-- Tema oscuro, acento verde `#8ef0b0`. Verde/amarillo/rojo de las sensaciones:
-  `#2fbf6b` / `#e8b43a` / `#e2564d`.
+- Estética "dorsal de cursa" (rediseño dic. 2026, ver `PRODUCT.md`,
+  `.impeccable/surfaces/index-html.md` y `DESIGN.md`): tema claro, franja
+  naranja `#ff4b1f`, dorsales Tyvek `#f8f7f2` sobre asfalto `#e9e8e2`, tinta
+  `#111214`. Azul `#1d5bd8` SOLO para subidas y rojo `#d6331f` SOLO para bajadas
+  (el foco y el cursor van en tinta, nunca en azul).
+  Sensaciones sin color: anillo vacío / medio / lleno en tinta (`.fd-g/y/r`).
+  El detector de impeccable avisa "cream-palette" por el asfalto: es un valor
+  elegido en el contrato de dirección, no se cambia.
+- Tipografía Barlow Condensed (cifras, títulos) + Barlow (texto), alojadas en
+  `fonts/` — nada de Google Fonts por CDN. Iconos: SVG propios en `ICO`, nunca
+  emojis ni caracteres unicode.
+- Los dibujos de ejercicios (`ILL` / `ILL_RULES`) se asignan por el nombre.
 - Móvil primero: targets grandes, `max-width:560px`, `inputmode="decimal"`.
 - Los inputs **no** re-renderizan la pantalla al escribir (se perdería el
   foco): actualizan el estado y refrescan solo su propia clase.
@@ -109,6 +122,6 @@ la base de datos vacía.
 
 ## Ideas pendientes
 
-- Gráfica de evolución de peso por ejercicio
+- ~~Gráfica de evolución de peso por ejercicio~~ (hecha, en "Històric")
 - Marcar un día como "descanso" sin tener que borrarlo
 - Duplicar un día entero para crear variantes

@@ -1,5 +1,5 @@
-const C = "entrenament-v2";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+const C = "entrenament-v4";
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./fonts/barlow-condensed-600-latin.woff2", "./fonts/barlow-condensed-700-latin.woff2", "./fonts/barlow-400-latin.woff2", "./fonts/barlow-600-latin.woff2"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

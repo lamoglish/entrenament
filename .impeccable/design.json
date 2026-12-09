@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T12:00:00Z",
+  "title": "Design System: Entrenament",
+  "extensions": {
+    "colorMeta": {
+      "race": {
+        "role": "primary",
+        "displayName": "Race Orange",
+        "canonical": "#ff4b1f",
+        "oklch": "oklch(66.7% 0.223 34.2)",
+        "tonalRamp": [
+          "#220000",
+          "#490900",
+          "#771d06",
+          "#aa2f10",
+          "#e1411a",
+          "#f97a5d",
+          "#feb4a2",
+          "#ffe9e4"
+        ]
+      },
+      "up": {
+        "role": "secondary",
+        "displayName": "Rise Blue",
+        "canonical": "#1d5bd8",
+        "oklch": "oklch(51.3% 0.202 262.2)",
+        "tonalRamp": [
+          "#000232",
+          "#001d5f",
+          "#0f3a90",
+          "#2359c3",
+          "#3a7af8",
+          "#76a4f9",
+          "#afcafb",
+          "#e6effe"
+        ]
+      },
+      "down": {
+        "role": "secondary",
+        "displayName": "Drop Red",
+        "canonical": "#d6331f",
+        "oklch": "oklch(57.5% 0.202 30.8)",
+        "tonalRamp": [
+          "#220000",
+          "#4c0300",
+          "#7f0900",
+          "#af2514",
+          "#e1412c",
+          "#ff745f",
+          "#feb4a6",
+          "#ffe9e5"
+        ]
+      },
+      "asphalt": {
+        "role": "neutral",
+        "displayName": "Light Asphalt",
+        "canonical": "#e9e8e2",
+        "oklch": "oklch(93.0% 0.008 98.9)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#262521",
+          "#43423d",
+          "#62615c",
+          "#83827d",
+          "#a6a59f",
+          "#cac9c3",
+          "#f0efe9"
+        ]
+      },
+      "tyvek": {
+        "role": "neutral",
+        "displayName": "Tyvek",
+        "canonical": "#f8f7f2",
+        "oklch": "oklch(97.6% 0.007 97.4)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#262521",
+          "#43423e",
+          "#62615d",
+          "#83827e",
+          "#a6a5a0",
+          "#cac9c4",
+          "#efeeea"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Print Ink",
+        "canonical": "#111214",
+        "oklch": "oklch(18.2% 0.004 264.5)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242527",
+          "#414244",
+          "#606164",
+          "#818285",
+          "#a4a5a8",
+          "#c8c9cc",
+          "#edeef1"
+        ]
+      },
+      "ink2": {
+        "role": "neutral",
+        "displayName": "Second Ink",
+        "canonical": "#3f3e39",
+        "oklch": "oklch(36.3% 0.009 97.6)",
+        "tonalRamp": [
+          "#0c0b07",
+          "#262520",
+          "#43423d",
+          "#62615c",
+          "#84827d",
+          "#a6a59f",
+          "#cac9c3",
+          "#f0efe8"
+        ]
+      },
+      "mute": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#66655e",
+        "oklch": "oklch(50.5% 0.011 100.2)",
+        "tonalRamp": [
+          "#0c0b06",
+          "#26251f",
+          "#43423c",
+          "#62615a",
+          "#84837b",
+          "#a6a59e",
+          "#cac9c1",
+          "#f0efe7"
+        ]
+      },
+      "ph": {
+        "role": "neutral",
+        "displayName": "Placeholder Grey",
+        "canonical": "#8c8a81",
+        "oklch": "oklch(63.2% 0.013 96.5)",
+        "tonalRamp": [
+          "#0d0b05",
+          "#27251e",
+          "#44423a",
+          "#636159",
+          "#84827a",
+          "#a7a59c",
+          "#cbc9c0",
+          "#f1efe5"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule Grey",
+        "canonical": "#c9c7bd",
+        "oklch": "oklch(82.8% 0.014 97.5)",
+        "tonalRamp": [
+          "#0d0b05",
+          "#27251e",
+          "#44423a",
+          "#636159",
+          "#848379",
+          "#a7a59c",
+          "#cbc9bf",
+          "#f1efe4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Day name in the orange event band; uppercase, max two lines."
+      },
+      "numeral-hero": {
+        "displayName": "Numeral Hero",
+        "purpose": "KG input, the largest figure on a bib."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "SÈR and REP inputs."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Bottom-sheet titles, uppercase."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Week label in the band; primary button text (tracked 0.05em)."
+      },
+      "item": {
+        "displayName": "Item",
+        "purpose": "Exercise names on the bib."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text and sheet inputs (16px prevents iOS zoom)."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Chips, toggles, history link, toasts."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase tracked field labels (SÈR / REP / KG)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "bib-hairline",
+        "value": "0 1px 0 var(--rule)",
+        "purpose": "Hard 1px edge under every bib."
+      },
+      {
+        "name": "pin-hole",
+        "value": "inset 0 1.5px 2px rgba(17,18,20,.55), 0 0 0 2px var(--tyvek), 0 0 0 3.5px var(--rule)",
+        "purpose": "The two safety-pin holes cut through a bib."
+      },
+      {
+        "name": "sheet-lift",
+        "value": "0 -12px 32px -8px rgba(17,18,20,.35)",
+        "purpose": "Bottom sheet only, over the 50% ink scrim."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 3px solid var(--ink); outline-offset: 2px",
+        "purpose": "Global :focus-visible treatment."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Shared expo-out curve for sheet, toast, press and delta wipe."
+      },
+      {
+        "name": "state",
+        "value": "150ms",
+        "purpose": "Background, border and colour changes on tabs, chips, toggles, underlines."
+      },
+      {
+        "name": "press",
+        "value": "120ms",
+        "purpose": "Primary button scale to 0.985 on press."
+      },
+      {
+        "name": "fade",
+        "value": "220ms",
+        "purpose": "Scrim and toast opacity."
+      },
+      {
+        "name": "slide",
+        "value": "320ms",
+        "purpose": "Bottom sheet and toast travel."
+      },
+      {
+        "name": "delta-lit",
+        "value": "550ms clip-path wipe, left to right",
+        "purpose": "The delta pill lighting up when a value turns into a rise."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation:none; transition:none",
+        "purpose": "All motion removed under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "359px",
+        "purpose": "Date chip drops its caption; chips tighten."
+      },
+      {
+        "name": "column",
+        "value": "560px",
+        "purpose": "Max content width; tab outer borders removed at or below."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Full-width ink action at the foot of a bottom sheet.",
+      "html": "<button class=\"ds-btn\">Desa</button>",
+      "css": ":host{--asphalt:#e9e8e2;--tyvek:#f8f7f2;--white:#ffffff;--ink:#111214;--ink2:#3f3e39;--mute:#66655e;--ph:#8c8a81;--rule:#c9c7bd;--race:#ff4b1f;--up:#1d5bd8;--down:#d6331f;--num:'Barlow Condensed','DIN Condensed','Bahnschrift Condensed','Roboto Condensed','Arial Narrow',sans-serif;--txt:'Barlow',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-btn{display:flex;align-items:center;justify-content:center;width:100%;height:54px;border:0;border-radius:6px;background:var(--ink);color:var(--tyvek);font:700 20px var(--num);text-transform:uppercase;letter-spacing:.05em;cursor:pointer;transition:transform .12s var(--ease)} .ds-btn:active{transform:scale(.985)} .ds-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined alternative action in sheets.",
+      "html": "<button class=\"ds-btn-sec\">Exporta còpia</button>",
+      "css": ":host{--asphalt:#e9e8e2;--tyvek:#f8f7f2;--white:#ffffff;--ink:#111214;--ink2:#3f3e39;--mute:#66655e;--ph:#8c8a81;--rule:#c9c7bd;--race:#ff4b1f;--up:#1d5bd8;--down:#d6331f;--num:'Barlow Condensed','DIN Condensed','Bahnschrift Condensed','Roboto Condensed','Arial Narrow',sans-serif;--txt:'Barlow',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-btn-sec{display:flex;align-items:center;justify-content:center;width:100%;height:54px;border:2px solid var(--ink);border-radius:6px;background:transparent;color:var(--ink);font:700 20px var(--num);text-transform:uppercase;letter-spacing:.05em;cursor:pointer;transition:transform .12s var(--ease)} .ds-btn-sec:active{transform:scale(.985)} .ds-btn-sec:focus-visible{outline:3px solid var(--ink);outline-offset:2px}"
+    },
+    {
+      "name": "Date Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Session-date chip above the bibs; inverts to ink when the date is set by hand.",
+      "html": "<div class=\"ds-row\"><button class=\"ds-chip\"><svg class=\"ds-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"5.5\" width=\"16\" height=\"14.5\" rx=\"2\"/><path d=\"M4 10h16M9 3v5M15 3v5\"/></svg><span class=\"ds-cl\">Fet el</span>dc 3 des</button><button class=\"ds-chip ds-alt\"><svg class=\"ds-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"5.5\" width=\"16\" height=\"14.5\" rx=\"2\"/><path d=\"M4 10h16M9 3v5M15 3v5\"/></svg><span class=\"ds-cl\">Fet el</span>dj 4 des</button></div>",
+      "css": ":host{--asphalt:#e9e8e2;--tyvek:#f8f7f2;--white:#ffffff;--ink:#111214;--ink2:#3f3e39;--mute:#66655e;--ph:#8c8a81;--rule:#c9c7bd;--race:#ff4b1f;--up:#1d5bd8;--down:#d6331f;--num:'Barlow Condensed','DIN Condensed','Bahnschrift Condensed','Roboto Condensed','Arial Narrow',sans-serif;--txt:'Barlow',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block;flex:0 0 auto} .ds-row{display:flex;gap:8px;flex-wrap:wrap;background:var(--asphalt);padding:12px} .ds-chip{height:42px;padding:0 13px;border-radius:6px;border:2px solid var(--ink);background:transparent;color:var(--ink);display:inline-flex;align-items:center;gap:7px;font:600 15px var(--txt);white-space:nowrap;cursor:pointer;transition:background .15s} .ds-chip .ds-cl{color:var(--mute);font-weight:400} .ds-chip.ds-alt{background:var(--ink);color:var(--tyvek)} .ds-chip.ds-alt .ds-cl{color:rgba(248,247,242,.72)} .ds-chip:active{background:rgba(17,18,20,.1)} .ds-chip:focus-visible{outline:3px solid var(--ink);outline-offset:2px}"
+    },
+    {
+      "name": "Event Band",
+      "kind": "nav",
+      "refersTo": "day-tab",
+      "description": "Full-width race-orange header: week row, day name, and day tabs as ink-ruled segments.",
+      "html": "<header class=\"ds-band\"><div class=\"ds-wk\"><b>1–7 des</b><span>Aquesta setmana</span></div><h1 class=\"ds-day\">Dilluns · Push</h1><nav class=\"ds-tabs\"><button class=\"ds-tab ds-on\">1</button><button class=\"ds-tab\">2<svg class=\"ds-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7\"/></svg></button><button class=\"ds-tab\">3</button><button class=\"ds-tab\">4</button><button class=\"ds-tab\">5</button><button class=\"ds-tab ds-cfg\" aria-label=\"Rutina\"><svg class=\"ds-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7h9M19 7h1M4 17h3M13 17h7\"/><circle cx=\"16\" cy=\"7\" r=\"2.6\"/><circle cx=\"10\" cy=\"17\" r=\"2.6\"/></svg></button></nav></header>",
+      "css": ":host{--asphalt:#e9e8e2;--tyvek:#f8f7f2;--white:#ffffff;--ink:#111214;--ink2:#3f3e39;--mute:#66655e;--ph:#8c8a81;--rule:#c9c7bd;--race:#ff4b1f;--up:#1d5bd8;--down:#d6331f;--num:'Barlow Condensed','DIN Condensed','Bahnschrift Condensed','Roboto Condensed','Arial Narrow',sans-serif;--txt:'Barlow',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block;flex:0 0 auto} .ds-band{background:var(--race);color:var(--ink);padding-top:10px} .ds-wk{text-align:center;padding:0 16px} .ds-wk b{display:block;font:700 20px/1.1 var(--num);text-transform:uppercase;letter-spacing:.03em} .ds-wk span{display:block;font:600 13px/1.3 var(--txt)} .ds-day{margin:0;padding:18px 16px 16px;font:700 44px/.92 var(--num);text-transform:uppercase} .ds-tabs{display:flex;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)} .ds-tab{flex:1 1 0;height:50px;display:flex;align-items:center;justify-content:center;gap:5px;border:0;border-right:2px solid var(--ink);background:transparent;color:var(--ink);font:700 21px var(--num);font-variant-numeric:tabular-nums;cursor:pointer;transition:background .15s,color .15s} .ds-tab:last-child{border-right:0} .ds-tab .ds-ico{width:16px;height:16px;stroke-width:3} .ds-tab.ds-cfg{flex:0 0 58px} .ds-tab.ds-cfg .ds-ico{width:22px;height:22px;stroke-width:2.2} .ds-tab.ds-on{background:var(--ink);color:var(--race)} .ds-tab:not(.ds-on):active{background:rgba(17,18,20,.12)} .ds-tab:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}"
+    },
+    {
+      "name": "Numeral Fields",
+      "kind": "input",
+      "refersTo": "numeral-input-weight",
+      "description": "Boxless SÈR / REP / KG inputs: dashed underline when empty, solid ink when filled or focused; KG is the hero.",
+      "html": "<div class=\"ds-fields\"><div class=\"ds-f ds-filled\"><label>Sèr</label><input value=\"3\" inputmode=\"decimal\"></div><div class=\"ds-f\"><label>Rep</label><input placeholder=\"8\" inputmode=\"decimal\"></div><div class=\"ds-f ds-w\"><label>Kg</label><input placeholder=\"–\" inputmode=\"decimal\"></div></div>",
+      "css": ":host{--asphalt:#e9e8e2;--tyvek:#f8f7f2;--white:#ffffff;--ink:#111214;--ink2:#3f3e39;--mute:#66655e;--ph:#8c8a81;--rule:#c9c7bd;--race:#ff4b1f;--up:#1d5bd8;--down:#d6331f;--num:'Barlow Condensed','DIN Condensed','Bahnschrift Condensed','Roboto Condensed','Arial Narrow',sans-serif;--txt:'Barlow',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-fields{display:grid;grid-template-columns:1fr 1fr 1.75fr;column-gap:10px;padding:10px 16px 8px;background:var(--tyvek)} .ds-f{display:flex;flex-direction:column;justify-content:space-between;min-width:0} .ds-f label{font:700 12px/1 var(--num);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:2px} .ds-f input{width:100%;min-width:0;border:0;border-bottom:2px dashed var(--rule);border-radius:0;background:none;padding:0 0 10px;font:700 34px/.8 var(--num);font-variant-numeric:tabular-nums;color:var(--ink);outline:none;transition:border-color .15s} .ds-f.ds-w input{font-size:60px} .ds-f input::placeholder{color:var(--ph);opacity:1} .ds-f.ds-filled input,.ds-f input:focus{border-bottom-style:solid;border-bottom-color:var(--ink)} .ds-f:focus-within label{color:var(--ink)}"
+    },
+    {
+      "name": "Feel Toggles",
+      "kind": "chip",
+      "refersTo": "feel-toggle",
+      "description": "Three-way effort toggle with hollow / half / solid dots; selected inverts to ink.",
+      "html": "<div class=\"ds-feels\"><button class=\"ds-fl\"><i class=\"ds-fd\"></i>Còmode</button><button class=\"ds-fl ds-on\"><i class=\"ds-fd ds-y\"></i>Mig</button><button class=\"ds-fl\"><i class=\"ds-fd ds-r\"></i>Dur</button></div>",
+      "css": ":host{--asphalt:#e9e8e2;--tyvek:#f8f7f2;--white:#ffffff;--ink:#111214;--ink2:#3f3e39;--mute:#66655e;--ph:#8c8a81;--rule:#c9c7bd;--race:#ff4b1f;--up:#1d5bd8;--down:#d6331f;--num:'Barlow Condensed','DIN Condensed','Bahnschrift Condensed','Roboto Condensed','Arial Narrow',sans-serif;--txt:'Barlow',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-feels{display:flex;gap:6px;padding:12px 16px;background:var(--tyvek)} .ds-fl{flex:1;height:44px;border:2px solid var(--rule);border-radius:6px;background:transparent;display:flex;align-items:center;justify-content:center;gap:7px;font:600 15px var(--txt);color:var(--ink2);cursor:pointer;transition:background .15s,border-color .15s,color .15s} .ds-fd{width:12px;height:12px;border-radius:50%;border:2px solid currentColor;display:block} .ds-fd.ds-y{background:linear-gradient(90deg,currentColor 50%,transparent 50%)} .ds-fd.ds-r{background:currentColor} .ds-fl.ds-on{background:var(--ink);border-color:var(--ink);color:var(--tyvek)} .ds-fl:focus-visible{outline:3px solid var(--ink);outline-offset:2px}"
+    },
+    {
+      "name": "Bib with Perforated Tab",
+      "kind": "card",
+      "refersTo": "bib",
+      "description": "Signature: Tyvek bib with two pin holes, an ink-ruled band, and the perforated tear-off tab carrying last week and the lit delta.",
+      "html": "<div class=\"ds-ground\"><article class=\"ds-bib\"><div class=\"ds-bandrow\"><div class=\"ds-thumb\"><span>1</span></div><div class=\"ds-name\"><b>Press inclinat</b><span>Objectiu <em>3 × 6–8</em></span></div></div><div class=\"ds-tear\"><span class=\"ds-pt\">Anterior <em>3 × 8 · 30</em></span><span class=\"ds-delta\"><svg class=\"ds-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 19V5M6 11l6-6 6 6\"/></svg>+2.5</span><button class=\"ds-hist\">Històric<svg class=\"ds-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\"/></svg></button></div></article></div>",
+      "css": ":host{--asphalt:#e9e8e2;--tyvek:#f8f7f2;--white:#ffffff;--ink:#111214;--ink2:#3f3e39;--mute:#66655e;--ph:#8c8a81;--rule:#c9c7bd;--race:#ff4b1f;--up:#1d5bd8;--down:#d6331f;--num:'Barlow Condensed','DIN Condensed','Bahnschrift Condensed','Roboto Condensed','Arial Narrow',sans-serif;--txt:'Barlow',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block;flex:0 0 auto} .ds-ground{background:var(--asphalt);padding:16px 12px} .ds-bib{position:relative;background:var(--tyvek);border-radius:6px;box-shadow:0 1px 0 var(--rule)} .ds-bib::before,.ds-bib::after{content:'';position:absolute;top:8px;width:11px;height:11px;border-radius:50%;background:var(--asphalt);box-shadow:inset 0 1.5px 2px rgba(17,18,20,.55),0 0 0 2px var(--tyvek),0 0 0 3.5px var(--rule)} .ds-bib::before{left:9px} .ds-bib::after{right:9px} .ds-bandrow{display:flex;align-items:center;gap:12px;padding:14px 16px 12px 26px;border-bottom:2px solid var(--ink)} .ds-thumb{width:52px;height:52px;border-radius:4px;background:var(--asphalt);position:relative} .ds-thumb span{position:absolute;right:0;bottom:0;background:var(--ink);color:var(--tyvek);font:700 13px/1 var(--num);padding:3px 5px 2px;border-radius:4px 0 0 0} .ds-name b{display:block;font:600 17px/1.2 var(--txt);color:var(--ink)} .ds-name span{display:block;font:400 14px/1.3 var(--txt);color:var(--mute);margin-top:2px} .ds-name em,.ds-pt em{font-style:normal;font-family:var(--num);font-weight:700;font-size:16px;color:var(--ink2);font-variant-numeric:tabular-nums} .ds-tear{position:relative;display:flex;align-items:center;gap:10px;margin-top:40px;padding:10px 8px 10px 16px;min-height:56px;background:radial-gradient(circle,var(--rule) 1.7px,transparent 2px) 0 -3px/9px 6px repeat-x;font:400 15px var(--txt);color:var(--ink2)} .ds-tear::before,.ds-tear::after{content:'';position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--asphalt)} .ds-tear::before{left:-8px} .ds-tear::after{right:-8px} .ds-pt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .ds-pt em{font-size:18px;color:var(--ink)} .ds-delta{display:inline-flex;align-items:center;gap:3px;height:30px;padding:0 9px 0 7px;border-radius:4px;background:var(--up);color:#fff;font:700 18px/1 var(--num);font-variant-numeric:tabular-nums;animation:ds-lit .55s var(--ease)} .ds-delta .ds-ico{width:16px;height:16px;stroke-width:2.8} @keyframes ds-lit{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}} .ds-hist{height:40px;display:inline-flex;align-items:center;gap:1px;padding:0 4px 0 8px;border:0;border-radius:6px;background:transparent;font:600 15px var(--txt);color:var(--ink);cursor:pointer} .ds-hist:active{background:var(--asphalt)} .ds-hist:focus-visible{outline:3px solid var(--ink);outline-offset:2px} @media (prefers-reduced-motion:reduce){.ds-delta{animation:none}}"
+    },
+    {
+      "name": "Delta Pills",
+      "kind": "custom",
+      "refersTo": "delta-up",
+      "description": "Rise (blue), fall (red) and equal (outlined) markers; the only places blue and red appear.",
+      "html": "<div class=\"ds-dl\"><span class=\"ds-delta ds-up\"><svg class=\"ds-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 19V5M6 11l6-6 6 6\"/></svg>+2.5</span><span class=\"ds-delta ds-down\"><svg class=\"ds-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M6 13l6 6 6-6\"/></svg>−1</span><span class=\"ds-delta ds-eq\"><svg class=\"ds-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 9.5h12M6 14.5h12\"/></svg>=</span></div>",
+      "css": ":host{--asphalt:#e9e8e2;--tyvek:#f8f7f2;--white:#ffffff;--ink:#111214;--ink2:#3f3e39;--mute:#66655e;--ph:#8c8a81;--rule:#c9c7bd;--race:#ff4b1f;--up:#1d5bd8;--down:#d6331f;--num:'Barlow Condensed','DIN Condensed','Bahnschrift Condensed','Roboto Condensed','Arial Narrow',sans-serif;--txt:'Barlow',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block;flex:0 0 auto} .ds-dl{display:flex;gap:10px;padding:14px;background:var(--tyvek)} .ds-delta{display:inline-flex;align-items:center;gap:3px;height:30px;padding:0 9px 0 7px;border-radius:4px;font:700 18px/1 var(--num);font-variant-numeric:tabular-nums;white-space:nowrap} .ds-delta .ds-ico{width:16px;height:16px;stroke-width:2.8} .ds-up{background:var(--up);color:#fff} .ds-down{background:var(--down);color:#fff} .ds-eq{border:2px solid var(--rule);color:var(--ink2);padding:0 8px 0 6px}"
+    },
+    {
+      "name": "Sheet Text Field",
+      "kind": "input",
+      "refersTo": "text-field",
+      "description": "Labelled paper-white field inside a bottom sheet.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-n\">Nom</label><input id=\"ds-n\" type=\"text\" value=\"Press inclinat\"></div>",
+      "css": ":host{--asphalt:#e9e8e2;--tyvek:#f8f7f2;--white:#ffffff;--ink:#111214;--ink2:#3f3e39;--mute:#66655e;--ph:#8c8a81;--rule:#c9c7bd;--race:#ff4b1f;--up:#1d5bd8;--down:#d6331f;--num:'Barlow Condensed','DIN Condensed','Bahnschrift Condensed','Roboto Condensed','Arial Narrow',sans-serif;--txt:'Barlow',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-field{background:var(--tyvek);padding:16px} .ds-field label{display:block;font:700 12px/1 var(--num);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:7px} .ds-field input{width:100%;box-sizing:border-box;background:var(--white);border:2px solid var(--ink);border-radius:6px;padding:12px;font:400 16px var(--txt);color:var(--ink);outline:none} .ds-field input:focus{box-shadow:0 0 0 1px var(--ink)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Race Bib",
+    "overview": "Every exercise is a race bib pinned to the day. The bib is off-white Tyvek on light asphalt grey, held by two safety-pin holes; the weight is the big printed number; last week's result is the perforated tear-off tab at the bottom, and the change against it lights up blue the moment it goes up. The day itself is the event band across the top of a bib: a full-width race-orange strip ruled with 2px black lines, carrying the week, the day name in condensed figures, and the five day tabs as black-ruled segments.\n\nThe world is printed matter, not a screen of glowing cards. It is light, high-contrast and flat, built to be read at a glance under hard gym light with one sweaty thumb. Density is moderate: one bib per exercise, big tap targets (44px minimum), and numbers that dominate their labels. It deliberately refuses the category default of dark cards with a neon accent.\n\nColour carries meaning, not mood. Orange is the event; ink is the print; blue means you went up and red means you went down, and neither appears anywhere else.",
+    "keyCharacteristics": [
+      "Light asphalt ground, Tyvek bibs, black ink; one saturated orange band per screen.",
+      "Condensed tabular figures for every number that matters; humanist sans for everything you read.",
+      "Flat print: hairline and pin-hole depth only, never floating cards.",
+      "Small, consistent corners (6px) and 2px black rules as the main structural line.",
+      "The perforated tab with its lit delta is the signature; progress is the protagonist."
+    ],
+    "rules": [
+      {
+        "name": "The Signal-Only Rule",
+        "body": "Blue appears only where a value went up; red only where it went down. Neither is a brand colour, an accent, a link or a warning tint.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Band Rule",
+        "body": "Race orange is the event strip and nothing else. One band per screen, full width, ruled top and bottom with 2px ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Big Number Rule",
+        "body": "On a bib the weight is the largest type, then reps and sets; the exercise name is smaller than any of them. Labels never outweigh the value they label.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every number a user compares (inputs, deltas, previous values, history, chart labels, tab numbers) uses the condensed face with tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Cut-Not-Lifted Rule",
+        "body": "Bibs, chips and tabs never float. If something needs separation, rule it with ink or cut it with asphalt.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep the page on asphalt (`asphalt`) with Tyvek bibs (`tyvek`) and ink (`ink`) text; one race-orange band at the top.",
+      "**Do** set every comparable number in Barlow Condensed with tabular figures, and make KG the largest number on the bib.",
+      "**Do** use blue (`up`) only for a rise and red (`down`) only for a fall, on the delta pill and the chart.",
+      "**Do** build structure from 2px ink rules and 6px corners; use dashed rule-grey for empty, solid ink for filled.",
+      "**Do** keep every tap target at least 44px and honour safe-area insets.",
+      "**Do** wrap all motion in the shared expo-out curve (`cubic-bezier(.16,1,.3,1)`) and drop it under `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "**Don't** build dark cards with a neon accent; this world is light printed matter.",
+      "**Don't** put soft drop shadows under bibs, chips or tabs; the only diffuse shadow belongs to the modal bottom sheet.",
+      "**Don't** use orange for buttons, links or data, or blue/red for anything that is not a rise or a fall.",
+      "**Don't** load fonts or assets from a CDN; fonts are self-hosted in `fonts/` and cached by the service worker.",
+      "**Don't** show invented progress figures in demos or mock-ups."
+    ]
+  }
+}
