@@ -505,7 +505,7 @@ function cell(off,di,ei,make){
     state.weeks[k]=state.weeks[k]||{};
     state.weeks[k][di]=state.weeks[k][di]||{};
     /* primer registre de la setmana actual: la sessió queda datada avui */
-    if(off===0&&!state.weeks[k][di]._d&&!Object.keys(state.weeks[k][di]).some(x=>/^d+$/.test(x)&&has(state.weeks[k][di][x]))){
+    if(off===0&&!state.weeks[k][di]._d&&!Object.keys(state.weeks[k][di]).some(x=>/^\d+$/.test(x)&&has(state.weeks[k][di][x]))){
       state.weeks[k][di]._d=keyOf(new Date());paintDateChip();
     }
     state.weeks[k][di][ei]=state.weeks[k][di][ei]||{};
@@ -820,12 +820,21 @@ function openEx(ei){
 
 function openDate(){
   const cur=sessDate(wkOff,dayIdx),custom=isCustomDate(wkOff,dayIdx);
+  const dob=(state.weeks[wkKey(wkOff)]||{})[dayIdx];
+  const hasDay=!!dob&&Object.keys(dob).some(x=>/^\d+$/.test(x)&&(has(dob[x])||dob[x].n));
   const sh=openSheet('<h2>Data de la sessió</h2><p class="sub">'+esc(state.config.days[dayIdx].name)+' · setmana del '+wkLabel(wkOff)+'</p>'+
     '<div class="field"><label for="dv">Quin dia l\'has fet?</label><input type="date" id="dv" />'+
     '<div class="hint">Pots fer el Dia 1 dilluns i el Dia 3 dimarts: canvia la data i prou. Els registres segueixen la setmana on els guardes.</div></div>'+
     '<button class="btn" id="ok">Desa la data</button>'+
-    (custom?'<button class="btn danger" id="rs">Torna a la data per defecte</button>':''));
+    (custom?'<button class="btn danger" id="rs">Torna a la data per defecte</button>':'')+
+    (hasDay?'<div class="note" style="margin-top:22px">Has marcat alguna cosa sense voler i aquest dia no has entrenat? Esborra tota la sessió: sèries, pes, sensacions i notes d\'aquest dia en aquesta setmana.</div><button class="btn danger" id="clr">Esborra la sessió d\'aquest dia</button>':''));
   sh.querySelector("#dv").value=cur;
+  if(sh.querySelector("#clr"))sh.querySelector("#clr").onclick=()=>{
+    if(!confirm("Esborrar tota la sessió de "+state.config.days[dayIdx].name+" d\'aquesta setmana? No es pot desfer."))return;
+    const k=wkKey(wkOff),w=state.weeks[k];
+    if(w){delete w[dayIdx];if(!Object.keys(w).length)delete state.weeks[k];}
+    save();closeSheet();render();toast("Sessió esborrada");
+  };
   sh.querySelector("#ok").onclick=()=>{
     const v=sh.querySelector("#dv").value;
     if(v){
