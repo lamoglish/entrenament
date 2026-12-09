@@ -66,6 +66,20 @@ Borrar un ejercicio de `config` **no** borra los registros históricos: los
 tonto. Si algún día molesta, la solución es dar un `id` estable a cada
 ejercicio y migrar `weeks` — no parchear por encima.
 
+## Sincronización (Firebase, dic. 2026)
+
+- Proyecto Firebase `entrenament-guillem` (plan Spark, gratis). Auth correo/contraseña
+  + Firestore (default) en europe-west3. Sin SDK: llamadas REST desde `index.html`
+  (`fbLogin`, `fbToken`, `fsGet`, `fsPut`, `syncNow`).
+- Datos: `users/{uid}/data/state` = {data: JSON sin fotos, mtime}; fotos en
+  `users/{uid}/img/{hash}`. Gana el `state.mtime` más reciente.
+- Reglas: solo el uid propio y solo el correo de la usuaria (NO se guardan en este
+  repo público para no exponer el correo). Para cambiarlas: `firebase deploy --only
+  firestore:rules` falla con 400 en este proyecto; se publicaron llamando a la API
+  firebaserules (POST rulesets + POST releases `cloud.firestore`).
+- La config de Firebase (apiKey, projectId) es pública por diseño; la seguridad está
+  en las reglas.
+
 ## Imágenes
 
 Se redimensionan a 720 px y se guardan como data URL JPEG (`shrink()`) dentro
