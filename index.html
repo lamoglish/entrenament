@@ -522,6 +522,9 @@ function sessDate(off,di){
   const w=state.weeks[wkKey(off)];
   const v=w&&w[di]&&w[di]._d;
   if(v)return v;
+  /* setmana actual i dia encara buit: es farà avui (el primer registre ho fixa) */
+  const dob=w&&w[di];
+  if(off===0&&!(dob&&Object.keys(dob).some(x=>/^\d+$/.test(x)&&has(dob[x]))))return keyOf(new Date());
   const m=weekDate(off);m.setDate(m.getDate()+Math.min(di,6));
   return keyOf(m);
 }
