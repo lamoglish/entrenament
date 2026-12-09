@@ -150,8 +150,8 @@
   .sheet .sub{margin:6px 0 18px;font-size:15px;color:var(--mute)}
   .field{margin-bottom:16px}
   .field label{display:block;font:700 12px/1 var(--num);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:7px}
-  .field input[type=text],.sheet input[type=date],.sheet textarea{width:100%;background:var(--white);border:2px solid var(--ink);border-radius:6px;padding:12px;font:400 16px var(--txt);color:var(--ink);outline:none}
-  .field input[type=text]:focus,.sheet input[type=date]:focus,.sheet textarea:focus{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+  .field input[type=text],.field input[type=email],.field input[type=password],.sheet input[type=date],.sheet textarea{width:100%;background:var(--white);border:2px solid var(--ink);border-radius:6px;padding:12px;font:400 16px var(--txt);color:var(--ink);outline:none}
+  .field input[type=text]:focus,.field input[type=email]:focus,.field input[type=password]:focus,.sheet input[type=date]:focus,.sheet textarea:focus{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
   .sheet textarea{min-height:120px;resize:vertical;line-height:1.4}
   .field .hint{font-size:14px;color:var(--mute);margin-top:6px;line-height:1.35}
   .imgrow{display:flex;gap:12px;align-items:center}
@@ -252,6 +252,15 @@
   .g-foot .g-skip{color:var(--mute)}
   .g-foot .btn[hidden]{display:none}
   @media (max-width:379px){.g-foot{flex-wrap:wrap}.g-count{flex:1 0 100%;margin-bottom:2px}.g-foot .g-skip{margin-right:auto}.g-foot .btn.sm{padding:0 12px}}
+  /* ---------- sincronització ---------- */
+  .syncbox{background:var(--white);border:2px solid var(--ink);border-radius:6px;padding:12px 14px;margin:6px 0 4px}
+  .syncbox b{display:flex;align-items:center;gap:8px;font:600 16px var(--txt);overflow-wrap:anywhere}
+  .syncbox b i{width:10px;height:10px;border-radius:50%;background:var(--up);flex:0 0 auto}
+  .syncbox b i.off{background:var(--rule)}
+  .syncbox b i.err{background:var(--down)}
+  .syncbox span{display:block;font-size:14px;color:var(--mute);margin-top:3px}
+  .syncbox .daysrow{margin:10px 0 0}
+  .field input+input{margin-top:8px}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -504,11 +513,11 @@ function shrink(file,max,q){
 }
 
 let dirty=false,writing=false,tmr=null;
-function save(){dirty=true;clearTimeout(tmr);tmr=setTimeout(flush,600);}
+function save(silent){if(!silent)state.mtime=Date.now();dirty=true;clearTimeout(tmr);tmr=setTimeout(flush,600);}
 async function flush(){
   if(writing||!dirty||!store)return;
   writing=true;dirty=false;
-  try{await store.save(state);}catch(e){dirty=true;}
+  try{await store.save(state);if(typeof syncSoon==="function")syncSoon();}catch(e){dirty=true;}
   writing=false;
   if(dirty)setTimeout(flush,800);
 }
@@ -782,7 +791,7 @@ function openSheet(html){
 function closeSheet(){
   const sh=document.getElementById("sheet"),bk=document.getElementById("back");
   sh.classList.remove("on");bk.classList.remove("on");
-  setTimeout(()=>{bk.style.display="none";sh.innerHTML="";},320);
+  setTimeout(()=>{bk.style.display="none";sh.innerHTML="";if(pendingRender){pendingRender=false;render();}},320);
   if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});
 }
 addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("sheet").classList.contains("on"))closeSheet();});
@@ -946,12 +955,14 @@ function openDays(){
     '<button class="hist" data-ed="'+i+'">Edita</button></div>').join("");
   const sh=openSheet('<h2>Els meus dies</h2><p class="sub">Afegeix, reanomena o treu dies d\'entrenament.</p>'+rows+
     '<button class="btn sec" id="ad">'+ico("plus")+'Afegeix un dia</button>'+
-    '<div class="note"><b>Còpia de seguretat.</b> Les dades i les fotos es desen en aquest telèfon. Exporta un fitxer de tant en tant: si canvies de mòbil, l\'importes i ho recuperes tot.</div>'+
+    '<div class="field" style="margin:22px 0 0"><label>Sincronització entre dispositius</label><div id="sy"></div></div>'+
+    '<div class="note"><b>Còpia de seguretat.</b> Exporta un fitxer de tant en tant: si mai cal, l\'importes i ho recuperes tot (rutina, registres, notes i fotos).</div>'+
     '<div class="daysrow"><button class="btn sec sm" id="ex">'+ico("dl")+'Exporta còpia</button><button class="btn sec sm" id="im">'+ico("ul")+'Importa còpia</button></div>'+
     '<button class="btn" id="cl">Tanca</button>');
   sh.querySelector("#cl").onclick=closeSheet;
   sh.querySelector("#ex").onclick=doExport;
   sh.querySelector("#im").onclick=doImport;
+  paintSync();
   sh.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>openDay(+b.dataset.ed));
   sh.querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>moveDay(+b.dataset.up));
   sh.querySelector("#ad").onclick=()=>{
@@ -1309,6 +1320,170 @@ function closeGuide(){
   gEl.remove();gEl=null;scrollTo({top:0});
 }
 
+/* ---------- sincronització (Firebase via REST: Auth + Firestore) ----------
+   Dades: users/{uid}/data/state  {data: JSON sense fotos, mtime}
+          users/{uid}/img/{hash}  {d: dataURL de la foto}
+   Guanya la modificació més recent (state.mtime). */
+const FB={apiKey:"AIzaSyCYkiwubiQ8c81UuarNLlZBX3l7l9aCBho",projectId:"entrenament-guillem"};
+let sync={email:null,uid:null,rt:null,remoteMtime:0,imgs:[],last:0,err:null};
+let idTok=null,idExp=0,syncing=false,syncTmr=null,pendingRender=false;
+async function syncLoad(){
+  try{const v=store.kind==="idb"?await idbGet("sync"):JSON.parse(localStorage.getItem("gym_sync")||"null");if(v)Object.assign(sync,v);}catch(e){}
+}
+async function syncStore(){
+  try{if(store.kind==="idb")await idbSet("sync",sync);else localStorage.setItem("gym_sync",JSON.stringify(sync));}catch(e){}
+}
+function fbErr(code){
+  code=String(code||"");
+  if(/INVALID_LOGIN|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL/.test(code))return "Correu o contrasenya incorrectes.";
+  if(/TOO_MANY_ATTEMPTS/.test(code))return "Massa intents seguits. Espera uns minuts i torna-ho a provar.";
+  if(/USER_DISABLED/.test(code))return "Aquest usuari està desactivat a Firebase.";
+  if(/HTTP 403|PERMISSION/.test(code))return "Firebase no deixa accedir a les dades (revisa les regles de Firestore).";
+  if(/TOKEN_EXPIRED|INVALID_REFRESH|NO_SESSION|USER_NOT_FOUND/.test(code))return "La sessió ha caducat. Torna a connectar.";
+  if(/Failed to fetch|NetworkError|network|HTTP 5/i.test(code))return "Sense connexió. Es sincronitzarà quan tornis a tenir internet.";
+  return "No s'ha pogut sincronitzar ("+code.slice(0,60)+").";
+}
+async function fbLogin(email,pw){
+  const r=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+FB.apiKey,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password:pw,returnSecureToken:true})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error((j.error&&j.error.message)||"HTTP "+r.status);
+  idTok=j.idToken;idExp=Date.now()+(+j.expiresIn-60)*1000;
+  Object.assign(sync,{email:j.email,uid:j.localId,rt:j.refreshToken,remoteMtime:0,imgs:[],last:0,err:null});
+  await syncStore();
+}
+async function fbToken(){
+  if(idTok&&Date.now()<idExp)return idTok;
+  if(!sync.rt)throw new Error("NO_SESSION");
+  const r=await fetch("https://securetoken.googleapis.com/v1/token?key="+FB.apiKey,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(sync.rt)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){
+    const m=(j.error&&j.error.message)||"HTTP "+r.status;
+    if(/TOKEN_EXPIRED|INVALID_REFRESH|USER_NOT_FOUND|USER_DISABLED/.test(m)){sync.rt=null;await syncStore();}
+    throw new Error(m);
+  }
+  idTok=j.id_token;idExp=Date.now()+(+j.expires_in-60)*1000;sync.rt=j.refresh_token;
+  return idTok;
+}
+function fsUrl(p){return "https://firestore.googleapis.com/v1/projects/"+FB.projectId+"/databases/(default)/documents/users/"+sync.uid+p;}
+async function fsGet(p){
+  const r=await fetch(fsUrl(p),{headers:{Authorization:"Bearer "+await fbToken()}});
+  if(r.status===404)return null;
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  return r.json();
+}
+async function fsPut(p,fields){
+  const r=await fetch(fsUrl(p),{method:"PATCH",headers:{Authorization:"Bearer "+await fbToken(),"Content-Type":"application/json"},body:JSON.stringify({fields})});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+}
+async function hashOf(s){
+  const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].slice(0,12).map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+async function packState(){
+  const cfg=JSON.parse(JSON.stringify(state.config)),imgs={};
+  for(const d of cfg.days)for(const x of d.ex)if(x.img&&x.img.startsWith("data:")){const h=await hashOf(x.img);imgs[h]=x.img;x.img="ref:"+h;}
+  return {data:JSON.stringify({config:cfg,weeks:state.weeks}),imgs};
+}
+async function unpackState(data){
+  const o=JSON.parse(data),have={};
+  for(const d of state.config.days)for(const x of d.ex)if(x.img&&x.img.startsWith("data:"))have[await hashOf(x.img)]=x.img;
+  for(const d of o.config.days)for(const x of d.ex)if(x.img&&x.img.startsWith("ref:")){
+    const h=x.img.slice(4);
+    if(have[h]){x.img=have[h];continue;}
+    try{const doc=await fsGet("/img/"+h);x.img=doc&&doc.fields&&doc.fields.d?doc.fields.d.stringValue:undefined;}catch(e){x.img=undefined;}
+    if(!x.img)delete x.img;
+  }
+  return o;
+}
+async function pushState(){
+  const p=await packState();
+  if(p.data.length>950000)throw new Error("MASSA_GRAN");
+  const done=new Set(sync.imgs||[]);
+  for(const h in p.imgs)if(!done.has(h)){await fsPut("/img/"+h,{d:{stringValue:p.imgs[h]}});done.add(h);}
+  sync.imgs=[...done];
+  if(!state.mtime)state.mtime=Date.now();
+  await fsPut("/data/state",{data:{stringValue:p.data},mtime:{integerValue:String(state.mtime)}});
+  sync.remoteMtime=state.mtime;
+}
+async function pullState(doc,rm){
+  const o=await unpackState(doc.fields.data.stringValue);
+  state={config:o.config,weeks:o.weeks||{},mtime:rm};
+  sync.remoteMtime=rm;
+  save(true);
+  const busy=document.getElementById("sheet").classList.contains("on")||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||"");
+  if(dayIdx>=state.config.days.length)dayIdx=0;
+  if(busy)pendingRender=true;else render();
+}
+function syncSoon(){
+  if(!sync.rt)return;
+  clearTimeout(syncTmr);syncTmr=setTimeout(()=>syncNow(),2500);
+}
+async function syncNow(opts){
+  opts=opts||{};
+  if(!sync.rt||syncing)return;
+  if(!navigator.onLine){sync.err="Failed to fetch";paintSync();return;}
+  syncing=true;paintSync();
+  try{
+    const doc=await fsGet("/data/state");
+    const rm=doc?+((doc.fields.mtime||{}).integerValue||0):0;
+    const lm=state.mtime||0;
+    const localHas=Object.keys(state.weeks).length>0;
+    if(!doc){await pushState();}
+    else if(opts.first&&localHas&&rm!==lm){
+      const useCloud=confirm("Aquest dispositiu i el núvol tenen dades diferents.\n\nD'acord: fes servir les del núvol (es perden les d'aquest dispositiu).\nCancel·la: puja les d'aquest dispositiu (substitueixen les del núvol).");
+      if(useCloud)await pullState(doc,rm);
+      else{state.mtime=Date.now();save(true);await pushState();}
+    }
+    else if(rm>lm)await pullState(doc,rm);
+    else if(lm>rm)await pushState();
+    sync.last=Date.now();sync.err=null;
+  }catch(e){sync.err=e.message||String(e);}
+  syncing=false;await syncStore();paintSync();
+  if(sync.err&&opts.manual)toast(fbErr(sync.err));
+}
+function agoLabel(ms){
+  if(!ms)return "encara no";
+  const s=Math.round((Date.now()-ms)/1000);
+  if(s<60)return "ara mateix";
+  if(s<3600)return "fa "+Math.round(s/60)+" min";
+  const d=new Date(ms);return d.getDate()+" "+MESOS[d.getMonth()]+" a les "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+}
+function paintSync(){
+  const box=document.getElementById("sy");if(!box)return;
+  if(!sync.rt){
+    box.innerHTML='<div class="hint" style="margin:0 0 10px">Entra amb el teu correu i contrasenya: les dades i les fotos es guarden al núvol i surten a tots els teus dispositius.</div>'+
+      '<input type="email" id="se" autocomplete="username" inputmode="email" placeholder="correu@exemple.com" aria-label="Correu">'+
+      '<input type="password" id="sp" autocomplete="current-password" placeholder="Contrasenya" aria-label="Contrasenya">'+
+      '<button class="btn sec" id="sl">Connecta</button><div class="hint" id="sm" role="status"></div>';
+    if(sync.email)box.querySelector("#se").value=sync.email;
+    const go=async()=>{
+      const em=box.querySelector("#se").value.trim(),pw=box.querySelector("#sp").value;
+      const msg=box.querySelector("#sm");
+      if(!em||!pw){msg.textContent="Escriu el correu i la contrasenya.";return;}
+      msg.textContent="Connectant…";box.querySelector("#sl").disabled=true;
+      try{await fbLogin(em,pw);await syncNow({first:true,manual:true});toast(sync.err?fbErr(sync.err):"Sincronització activada");}
+      catch(e){msg.textContent=fbErr(e.message);box.querySelector("#sl").disabled=false;}
+    };
+    box.querySelector("#sl").onclick=go;
+    box.querySelector("#sp").onkeydown=e=>{if(e.key==="Enter")go();};
+    return;
+  }
+  const st=syncing?"Sincronitzant…":sync.err?fbErr(sync.err):"Última sincronització: "+agoLabel(sync.last);
+  box.innerHTML='<div class="syncbox"><b><i class="'+(sync.err?"err":syncing?"off":"")+'"></i></b><span></span>'+
+    '<div class="daysrow"><button class="btn sec sm" id="sn">Sincronitza ara</button><button class="btn danger sm" id="so">Desconnecta</button></div></div>';
+  box.querySelector("b").append(document.createTextNode("Connectat com a "+sync.email));
+  box.querySelector("span").textContent=st;
+  box.querySelector("#sn").onclick=()=>syncNow({manual:true});
+  box.querySelector("#so").onclick=async()=>{
+    if(!confirm("Desconnectar aquest dispositiu? Les dades es queden aquí, però deixaran de sincronitzar-se."))return;
+    sync={email:sync.email,uid:null,rt:null,remoteMtime:0,imgs:[],last:0,err:null};idTok=null;
+    await syncStore();paintSync();toast("Dispositiu desconnectat");
+  };
+}
+addEventListener("online",()=>syncNow());
+addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&ready)syncNow();});
+addEventListener("focusout",()=>{setTimeout(()=>{if(pendingRender&&!document.getElementById("sheet").classList.contains("on")&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||"")){pendingRender=false;render();}},50);});
+
 /* ---------- arrencada ---------- */
 const pw=document.getElementById("pw"),nw=document.getElementById("nw");
 pw.innerHTML=ico("chevL");nw.innerHTML=ico("chevR");
@@ -1320,12 +1495,14 @@ nw.onclick=()=>{if(view==="cal"){calM++;if(calM>11){calM=0;calY++;}calSel=null;r
   let d=null;
   try{d=await store.load();}catch(e){}
   if(d&&d.config&&Array.isArray(d.config.days)&&d.config.days.length){
-    state={config:d.config,weeks:d.weeks||{}};
+    state={config:d.config,weeks:d.weeks||{},mtime:d.mtime||0};
   }else{
-    state={config:JSON.parse(JSON.stringify(TPL)),weeks:{}};
-    save();
+    state={config:JSON.parse(JSON.stringify(TPL)),weeks:{},mtime:0};
+    save(true);
   }
+  await syncLoad();
   ready=true;render();if(!maybeMotiv())maybeGuide();
+  syncNow();
 })();
 
 if("serviceWorker" in navigator){
