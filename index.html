@@ -441,6 +441,11 @@ function illKey(name){
   for(const [re,key] of ILL_RULES)if(re.test(n))return key;
   return "generic";
 }
+/* pes d'ajuda (dominades/fons assistits, gravitron…): menys pes = millora. Es dedueix del nom. */
+function isInv(x){
+  const n=String(x&&x.name||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  return /assist|asistid|ajud|ayuda|gravitron|contrap|counterweight/.test(n);
+}
 function illSvg(name){
   return '<svg class="ill" viewBox="0 0 64 64" aria-hidden="true">'+ILL[illKey(name)]+'</svg>';
 }
@@ -597,21 +602,29 @@ function fmt(e){
   const sr=(e.s||"—")+"×"+(e.r||"—");
   return sr+(e.w?" · "+cn(e.w)+" kg":"");
 }
-/* comparació amb l'última vegada: primer el pes; si el pes és igual, les reps */
-function delta(e,p){
+/* comparació amb l'última vegada: primer el pes; si el pes és igual, les reps.
+   dir = millora ("up", blau) o empitjora ("down", vermell); arr = cap on va la xifra.
+   inv = exercici amb pes d'ajuda (dominades assistides…): menys pes és millora. */
+function delta(e,p,inv){
   if(!p)return null;
   const n=parseFloat(e.w),b=parseFloat(p.w),rn=parseFloat(e.r),rb=parseFloat(p.r);
   if(!isNaN(n)&&!isNaN(b)&&n!==b){
-    const d=Math.round(Math.abs(n-b)*10)/10;
-    return {dir:n>b?"up":"down",txt:cn(d)+" kg"};
+    const d=Math.round(Math.abs(n-b)*10)/10,arr=n>b?"up":"down";
+    return {dir:(inv?n<b:n>b)?"up":"down",arr,inv:!!inv,txt:cn(d)+" kg"};
   }
   const sameW=(isNaN(n)&&isNaN(b))||n===b;
   if(sameW&&!isNaN(rn)&&!isNaN(rb)&&rn!==rb){
-    const d=Math.abs(rn-rb);
-    return {dir:rn>rb?"up":"down",txt:d+" rep"+(d===1?"":"s")};
+    const d=Math.abs(rn-rb),dir=rn>rb?"up":"down";
+    return {dir,arr:dir,txt:d+" rep"+(d===1?"":"s")};
   }
-  if((!isNaN(n)&&n===b)||(!isNaN(rn)&&rn===rb))return {dir:"eq",txt:"Igual"};
+  if((!isNaN(n)&&n===b)||(!isNaN(rn)&&rn===rb))return {dir:"eq",arr:"eq",txt:"Igual"};
   return null;
+}
+function deltaPill(pill,dl,suf){
+  pill.innerHTML=ico(dl.arr);
+  pill.append(document.createTextNode(dl.txt));
+  pill.setAttribute("aria-label",(dl.arr==="up"?"Puja ":dl.arr==="down"?"Baixa ":"")+dl.txt+(suf||"")+
+    (dl.inv?(dl.dir==="up"?", menys ajuda: millora":", més ajuda"):""));
 }
 
 function paintDateChip(){
@@ -710,6 +723,7 @@ function card(x,ei){
   const sp=document.createElement("span");
   if(x.target){sp.append(document.createTextNode("Objectiu "));const t=document.createElement("span");t.className="n";t.style.display="inline";t.textContent=x.target;sp.appendChild(t);}
   else sp.textContent="Sense objectiu";
+  if(isInv(x))sp.append(document.createTextNode(" · Pes d'ajuda"));
   nmw.append(b,sp);nmw.onclick=()=>openEx(ei);
   const ed=document.createElement("button");ed.className="exedit";ed.innerHTML=ico("pencil");
   ed.setAttribute("aria-label","Edita "+(x.name||"l'exercici"));ed.onclick=()=>openEx(ei);
@@ -725,13 +739,11 @@ function card(x,ei){
       t.append(document.createTextNode("Anterior "));
       const v=document.createElement("span");v.className="n";v.textContent=fmt(p);t.appendChild(v);
       tear.append(dot,t);
-      const dl=delta(cell(wkOff,dayIdx,ei),p);
+      const dl=delta(cell(wkOff,dayIdx,ei),p,isInv(x));
       if(dl){
         const pill=document.createElement("span");
         pill.className="delta n "+dl.dir+(anim?" lit":"");
-        pill.innerHTML=ico(dl.dir==="up"?"up":dl.dir==="down"?"down":"eq");
-        pill.append(document.createTextNode(dl.txt));
-        pill.setAttribute("aria-label",(dl.dir==="up"?"Puja ":dl.dir==="down"?"Baixa ":"")+dl.txt+" respecte l'anterior");
+        deltaPill(pill,dl," respecte l'anterior");
         tear.appendChild(pill);
       }
     }else{
@@ -743,7 +755,7 @@ function card(x,ei){
     hb.onclick=()=>openHist(ei);
     tear.appendChild(hb);
   };
-  let lastDir=(delta(e,p)||{}).dir;
+  let lastDir=(delta(e,p,isInv(x))||{}).dir;
 
   const f=document.createElement("div");f.className="fields";
   [["s","Sèr","Sèries"],["r","Rep","Repeticions"],["w","Kg","Pes en quilos"]].forEach(([k,lab,full])=>{
@@ -762,7 +774,7 @@ function card(x,ei){
       const v=inp.value.replace(",",".").trim();
       if(v==="")delete c[k];else c[k]=v;
       box.classList.toggle("on",!!v);
-      const nd=(delta(c,p)||{}).dir;
+      const nd=(delta(c,p,isInv(x))||{}).dir;
       if(nd!==lastDir){paint(nd==="up");lastDir=nd;}
       save();refreshTabs();
     };
@@ -935,7 +947,7 @@ function openNote(ei){
 }
 
 /* gràfica del pes: una línia per setmana, l'últim valor destacat */
-function chartSvg(h){
+function chartSvg(h,inv){
   const pts=h.slice().reverse().map(x=>({k:x.k,v:parseFloat(x.e.w)})).filter(x=>!isNaN(x.v));
   if(pts.length<2)return "";
   const W=320,H=156,pl=36,pr=40,pt=16,pb=32;
@@ -946,12 +958,13 @@ function chartSvg(h){
   const lab=k=>{const d=new Date(k+"T12:00:00");return d.getDate()+" "+MESOS[d.getMonth()];};
   const line=pts.map((p,i)=>X(i).toFixed(1)+","+Y(p.v).toFixed(1)).join(" ");
   const last=pts[pts.length-1],li=pts.length-1;
-  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Evolució del pes: de '+cn(pts[0].v)+' a '+cn(last.v)+' kg">';
+  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Evolució del pes'+(inv?" d'ajuda":"")+': de '+cn(pts[0].v)+' a '+cn(last.v)+' kg">';
   [mx,mn].forEach(v=>{s+='<line x1="'+pl+'" x2="'+(W-pr+8)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#c9c7bd" stroke-width="1" stroke-dasharray="3 4"/>'+
     '<text x="'+(pl-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+cn(v)+'</text>';});
   s+='<polyline points="'+line+'" fill="none" stroke="#111214" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
   pts.forEach((p,i)=>{
-    const up=i>0&&p.v>pts[i-1].v,dn=i>0&&p.v<pts[i-1].v;
+    let up=i>0&&p.v>pts[i-1].v,dn=i>0&&p.v<pts[i-1].v;
+    if(inv)[up,dn]=[dn,up];
     s+='<circle cx="'+X(i)+'" cy="'+Y(p.v)+'" r="'+(i===li?5.5:3.5)+'" fill="'+(up?"#1d5bd8":dn?"#d6331f":"#111214")+'" stroke="#e9e8e2" stroke-width="2"/>';
   });
   s+='<text class="last" x="'+(X(li)+9)+'" y="'+(Y(last.v)+6)+'">'+cn(last.v)+'</text>';
@@ -970,7 +983,7 @@ function openHist(ei){
       '<span class="pd fd fd-'+(e.f||"0")+'" title="'+(e.f?FEEL[e.f]:"")+'"></span></div>'+
       (e.n?'<div class="hnote">'+esc(e.n)+'</div>':"")+'</div>';
   }).join(""):'<div class="empty">Encara no hi ha registres d\'aquest exercici.</div>';
-  const sh=openSheet('<h2>'+esc(x.name)+'</h2><p class="sub">Històric complet · '+h.length+' registre'+(h.length===1?"":"s")+'</p>'+chartSvg(h)+rows+
+  const sh=openSheet('<h2>'+esc(x.name)+'</h2><p class="sub">Històric complet · '+h.length+' registre'+(h.length===1?"":"s")+'</p>'+chartSvg(h,isInv(x))+rows+
     '<button class="btn sec" id="cl">Tanca</button>');
   sh.querySelector("#cl").onclick=closeSheet;
 }
@@ -1094,7 +1107,7 @@ function sessionsByDate(){
       if(!eis.length)return;
       let date=dob._d;
       if(!date){const m=new Date(k+"T12:00:00");m.setDate(m.getDate()+Math.min(di,6));date=keyOf(m);}
-      const up=eis.some(ei=>{const pv=hist(di,ei,k)[0];return (delta(dob[ei],pv&&pv.e)||{}).dir==="up";});
+      const up=eis.some(ei=>{const pv=hist(di,ei,k)[0];const xd=state.config.days[di],xe=xd&&xd.ex[ei];return (delta(dob[ei],pv&&pv.e,isInv(xe))||{}).dir==="up";});
       (map[date]=map[date]||[]).push({k,di,eis,dob,up});
     });
   });
@@ -1224,12 +1237,10 @@ function sessCard(se){
     const nb=document.createElement("b");nb.textContent=x?x.name:"Exercici "+(ei+1);
     const sv=document.createElement("span");sv.className="sv";sv.textContent=fmt(e);
     sn.append(nb,sv);r.append(th,sn);
-    const pv=hist(se.di,ei,se.k)[0],dl=delta(e,pv&&pv.e);
+    const pv=hist(se.di,ei,se.k)[0],dl=delta(e,pv&&pv.e,isInv(x));
     if(dl){
       const pill=document.createElement("span");pill.className="delta sm n "+dl.dir;
-      pill.innerHTML=ico(dl.dir==="up"?"up":dl.dir==="down"?"down":"eq");
-      pill.append(document.createTextNode(dl.txt));
-      pill.setAttribute("aria-label",(dl.dir==="up"?"Puja ":dl.dir==="down"?"Baixa ":"")+dl.txt);
+      deltaPill(pill,dl);
       r.appendChild(pill);
     }
     const fd=document.createElement("span");fd.className="pd fd fd-"+(e.f||"0");fd.title=e.f?FEEL[e.f]:"Sense sensació";

@@ -124,6 +124,10 @@ Pages se actualiza solo en un minuto.
   `fonts/` — nada de Google Fonts por CDN. Iconos: SVG propios en `ICO`, nunca
   emojis ni caracteres unicode.
 - Los dibujos de ejercicios (`ILL` / `ILL_RULES`) se asignan por el nombre.
+- Peso de ayuda (asistidas): `isInv(x)` lo deduce del nombre (assist, asistid,
+  ajud, ayuda, gravitron, contrap…). En esos ejercicios bajar peso = mejora
+  (azul) en `delta`, calendario y gráfica; la flecha sigue la cifra real.
+  Nada se guarda en `state`: si se renombra, se recalcula.
 - Móvil primero: targets grandes, `max-width:560px`, `inputmode="decimal"`.
 - Los inputs **no** re-renderizan la pantalla al escribir (se perdería el
   foco): actualizan el estado y refrescan solo su propia clase.
